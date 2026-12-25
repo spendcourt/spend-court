@@ -1,10 +1,1 @@
-{
-  "name": "Spend Court",
-  "short_name": "SpendCourt",
-  "description": "Strangers vote on your purchases",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#faf7f0",
-  "theme_color": "#faf7f0",
-  "icons": [{ "src": "/icon.jpg", "sizes": "1080x1080", "type": "image/jpeg" }]
-}
+{"background_color":"#faf7f0","categories":["finance","productivity","shopping"],"description":"Before you buy it, let strangers judge it. ○ APPROVE / × REJECT, verdict in 6 hours.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"/icon-192.jpg","type":"image/jpeg"},{"purpose":"any","sizes":"512x512","src":"/icon-512.jpg","type":"image/jpeg"},{"purpose":"maskable","sizes":"512x512","src":"/icon-512.jpg","type":"image/jpeg"}],"id":"/","lang":"en","name":"Spend Court — Strangers Vote on Your Purchases","orientation":"portrait","scope":"/","short_name":"Spend Court","shortcuts":[{"description":"Ask strangers before you buy","name":"File a case","url":"/?tab=ask"},{"description":"Spend smarter, buy less","name":"Guides","url":"/guides"}],"start_url":"/","theme_color":"#faf7f0"}
