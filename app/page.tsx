@@ -16,15 +16,15 @@ type MineView = "cases" | "votes" | "following" | "verdicts";
 
 const URGENCY_ICON: Record<Urgency, string> = { now: "🔥", soon: "⏳", later: "🐢" };
 
-/** Japanese minimal fukidashi (吹き出し) — thin stroke, soft oval, two dots. */
+/** Hanko stamp (判子) — vermillion rounded square, white 言 (speech) in mincho. */
 function CommentIcon({ size = 18 }: { size?: number }) {
   return (
     <svg className="comment-icon" width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="1.5"
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d="M12 3.6c4.9 0 8.8 3 8.8 6.9s-3.9 6.9-8.8 6.9c-1.2 0-2.3-.2-3.3-.5L4.2 19.4l1-3.5C3.9 14.6 3.2 12.6 3.2 10.5c0-3.9 3.9-6.9 8.8-6.9Z" />
-      <circle cx="9.4" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="14.6" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+      aria-hidden="true" focusable="false">
+      <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.2" fill="#c7331d" />
+      <text x="12" y="17.4" textAnchor="middle" fontSize="14.5" fill="#faf7f0"
+        fontFamily="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',Georgia,serif"
+        fontWeight="600">言</text>
     </svg>
   );
 }

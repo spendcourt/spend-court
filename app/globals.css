@@ -140,7 +140,7 @@ header p { color: var(--muted); font-size: 15px; letter-spacing: 1px; }
   background: var(--washi); border-radius: 999px;
   padding: 7px 14px; font-size: 15px; font-weight: 700;
   display: inline-flex; align-items: center; gap: 6px; }
-.comment-icon { display: inline-block; vertical-align: -3px; flex: none; }
+.comment-icon { display: inline-block; vertical-align: -3px; flex: none; transform: rotate(-2deg); }
 .actions button.on { border-color: var(--ai); color: var(--ai); background: var(--ai-soft); }
 
 .reasons, .comments { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
