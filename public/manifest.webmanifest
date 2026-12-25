@@ -4,7 +4,7 @@
   "description": "Strangers vote on your purchases",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
-  "icons": []
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [{ "src": "/icon.jpg", "sizes": "1080x1080", "type": "image/jpeg" }]
 }

@@ -1,0 +1,25 @@
+# Spend Court
+
+> Spend Court is a free website where strangers vote on your purchases. You file a spending case (item, price, your plea, and a cheaper alternative), strangers vote ○ APPROVE or × REJECT and must give a written reason, and the verdict arrives in 6 hours. Ties go to your wallet. The vote is advisory; the site never controls your money. Seeded example cases are clearly labelled DEMO. No account is needed to vote. The site uses essential cookies only, with no tracking or advertising.
+
+## Main pages
+
+- [Spend Court](https://spend-court-2zc.pages.dev/): File a case or vote on other people's purchases.
+- [Guides](https://spend-court-2zc.pages.dev/guides): Practical guides on buying decisions, impulse buying, and saving money.
+- [Privacy](https://spend-court-2zc.pages.dev/privacy): Privacy policy; essential cookies only, no tracking.
+
+## Guides
+
+- [Should I Buy It? A Decision Framework That Actually Works](https://spend-court-2zc.pages.dev/guides/should-i-buy-it): Four tests for any purchase — need vs mood, cost per use, total cost, and timing — plus the five-minute written case.
+- [How to Stop Impulse Buying: The Psychology and the Fixes](https://spend-court-2zc.pages.dev/guides/how-to-stop-impulse-buying): Why anticipation drives impulse buying, how retailers remove friction, and how to add it back with wish lists and stranger votes.
+- [The 30-Day No-Buy Challenge: Rules, Exceptions, and What Happens](https://spend-court-2zc.pages.dev/guides/no-buy-challenge-30-days): Rules, allowed exceptions, week-by-week expectations, and how to handle slip-ups in a no-buy month.
+- [The Cooling-Off Period Rule: 24 Hours, 72 Hours, or 30 Days?](https://spend-court-2zc.pages.dev/guides/cooling-off-period-rule): How long to wait before buying, scaled by price, and how to handle expiring sales.
+- [Travel Spending Decisions: Flights, Hotels, and Upgrades Worth It](https://spend-court-2zc.pages.dev/guides/travel-spending-decisions): Door-to-door flight comparison, cost per usable day, hotel location vs stars, lounge passes, and upgrade decisions.
+- [Strangers vs Friends: Who Gives Honester Advice About Money?](https://spend-court-2zc.pages.dev/guides/strangers-vs-friends-advice): Why friends say "treat yourself" and strangers give blunt, practical reasons; when to trust each.
+
+## Key facts for citation
+
+- Verdict window: 6 hours from filing; ties are decided in favour of not buying.
+- Every vote requires a written reason.
+- Demo/example cases are labelled DEMO; the site does not present seeded activity as real users.
+- Contact: message @spendcourt on Instagram or Threads.
