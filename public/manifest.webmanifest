@@ -1,0 +1,10 @@
+{
+  "name": "Spend Court",
+  "short_name": "SpendCourt",
+  "description": "Strangers vote on your purchases",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": []
+}
