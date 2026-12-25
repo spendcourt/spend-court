@@ -708,7 +708,13 @@ export default function Home() {
           <a href="/guides/cooling-off-period-rule">Cooling-off rule</a> ·{" "}
           <a href="/guides/no-buy-challenge-30-days">No-buy challenge</a> ·{" "}
           <a href="/guides/travel-spending-decisions">Travel spending</a> ·{" "}
-          <a href="/guides/strangers-vs-friends-advice">Strangers vs friends</a>
+          <a href="/guides/strangers-vs-friends-advice">Strangers vs friends</a> ·{" "}
+          <a href="/guides/lounge-pass-worth-it">Lounge pass worth it?</a> ·{" "}
+          <a href="/guides/first-class-worth-it">First class worth it?</a> ·{" "}
+          <a href="/guides/72-hour-rule">72 hour rule</a> ·{" "}
+          <a href="/guides/buy-now-pay-later">Buy now pay later</a> ·{" "}
+          <a href="/guides/subscription-audit">Subscription audit</a> ·{" "}
+          <a href="/guides/upgrade-phone">Upgrade your phone?</a>
         </span>
       </footer>
 
