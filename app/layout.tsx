@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
   // Google Search Console: add the verification token here once the
   // property is created (HTML tag method). No analytics/tracking by design.
-  // verification: { google: "PASTE_GSC_TOKEN_HERE" },
+  verification: { google: "XwExBHzhotXchoII61_JbURSIyjDm68x56sL3pPgh58" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
