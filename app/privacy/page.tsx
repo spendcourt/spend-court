@@ -3,7 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy — Spend Court",
-  description: "Essential cookies only. No tracking, no ads, no selling your data.",
+  description: "Essential cookies only, cookieless aggregate analytics, no ads, no selling your data.",
+  alternates: { canonical: "/privacy" },
 };
 
 const sections: { icon: string; title: string; body: React.ReactNode }[] = [
@@ -12,7 +13,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     title: "Cookies — essential only",
     body: (
       <>
-        <p>○ Essential cookies only · No tracking.</p>
+        <p>○ Essential cookies only · Cookieless aggregate counts.</p>
         <p>
           We use strictly necessary storage only: your sign-in session and a
           random anonymous ID in local storage, so the site remembers your
@@ -21,7 +22,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
         </p>
         <p>
           × No analytics cookies. × No advertising cookies. × No tracking
-          pixels. We never sell your data.
+          pixels. Visitor counts are aggregate and cookieless. We never sell your data.
         </p>
       </>
     ),
@@ -80,7 +81,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
           Supabase — database and sign-in, hosted in the EU (Ireland
           region)
         </li>
-        <li>Cloudflare — website hosting and delivery</li>
+        <li>Cloudflare — website hosting, delivery, and cookieless aggregate visitor counts (no cookies, no cross-site tracking)</li>
       </ul>
     ),
   },
@@ -149,7 +150,7 @@ export default function PrivacyPage() {
         <div className="enso"><div className="logo"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.2" fill="#c7331d" /><text x="12" y="17.4" textAnchor="middle" fontSize="14.5" fill="#faf7f0" fontFamily="Georgia,serif" fontWeight="600">秘</text></svg></div></div>
         <h1>PRIVACY</h1>
         <div className="rule" aria-hidden="true" />
-        <p>Essential cookies only · No tracking · No ads</p>
+        <p>Essential cookies only · Cookieless analytics · No ads</p>
       </header>
 
       {sections.map((s) => (
