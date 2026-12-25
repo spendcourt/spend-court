@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: g.title,
       description: g.description,
       url: `${SITE_URL}/guides/${g.slug}`,
-      images: [{ url: "/og.jpg", width: 1080, height: 1080, alt: "Spend Court" }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Spend Court" }],
     },
     twitter: { card: "summary_large_image", title: g.title, description: g.description, images: ["/og.jpg"] },
   };
@@ -110,7 +110,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
         <section className="card guide-cta-box">
           <p><strong>Still deciding?</strong> File it as a case — strangers vote ○ APPROVE / × REJECT with reasons, verdict in 6 hours.</p>
-          <a className="guide-cta-btn" href="/">File a case</a>
+          <a className="guide-cta-btn" href="/?tab=ask">File a case</a>
         </section>
         <nav className="guide-related" aria-label="Related guides">
           <h2>Read next</h2>
@@ -124,7 +124,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </nav>
       </article>
       <footer className="foot">
-        Essential cookies only · No tracking · <a href="/privacy">Privacy</a> ·{" "}
+        Essential cookies only · Cookieless analytics · <a href="/privacy">Privacy</a> ·{" "}
         <a href="/guides">Guides</a>
       </footer>
     </main>
