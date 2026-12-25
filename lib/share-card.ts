@@ -15,7 +15,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
   return lines.slice(0, 3);
 }
 
-/** Icon-first, minimal-word share card. Ends with 👍 APPROVE / 👎 REJECT + #SPENDCOURT. */
+/** Icon-first, minimal-word share card. Ends with ○ APPROVE / × REJECT + #SPENDCOURT. */
 export function drawShareCard(c: CaseRow, format: ShareFormat): HTMLCanvasElement {
   const W = 1080, H = format === "story" ? 1920 : 1350;
   const canvas = document.createElement("canvas");
@@ -33,8 +33,11 @@ export function drawShareCard(c: CaseRow, format: ShareFormat): HTMLCanvasElemen
   ctx.textAlign = "center";
 
   let y = format === "story" ? 300 : 200;
-  ctx.font = "120px system-ui, sans-serif";
-  ctx.fillText("⚖️", cx, y); y += 110;
+  // hanko 裁 stamp instead of emoji logo
+  ctx.save(); ctx.translate(cx, y - 55); ctx.rotate(-0.03);
+  ctx.fillStyle = "#c7331d"; ctx.beginPath(); ctx.roundRect(-55, -55, 110, 110, 18); ctx.fill();
+  ctx.fillStyle = "#faf7f0"; ctx.font = "600 72px Georgia, serif"; ctx.fillText("裁", 0, 26); ctx.restore();
+  y += 110;
   ctx.fillStyle = "#23201c";
   ctx.font = "600 64px Georgia, serif";
   ctx.fillText("SPEND COURT", cx, y); y += 130;
@@ -71,9 +74,9 @@ export function drawShareCard(c: CaseRow, format: ShareFormat): HTMLCanvasElemen
   y += bh + 80;
   ctx.font = "800 58px system-ui, sans-serif";
   ctx.fillStyle = "#2e4460"; ctx.textAlign = "left";
-  ctx.fillText(`👍 ${pct}%`, pad, y);
+  ctx.fillText(`○ ${pct}%`, pad, y);
   ctx.fillStyle = "#c7331d"; ctx.textAlign = "right";
-  ctx.fillText(`${100 - pct}% 👎`, W - pad, y);
+  ctx.fillText(`${100 - pct}% ×`, W - pad, y);
   ctx.textAlign = "center"; y += 130;
 
   if (verdict !== "open") {
@@ -90,11 +93,11 @@ export function drawShareCard(c: CaseRow, format: ShareFormat): HTMLCanvasElemen
     y += 220;
   }
 
-  // footer: 👍 APPROVE / 👎 REJECT + hashtag. Nothing else.
+  // footer: ○ APPROVE / × REJECT + hashtag. Nothing else.
   const footY = H - 170;
   ctx.font = "800 62px system-ui, sans-serif";
-  ctx.fillStyle = "#2e4460"; ctx.fillText("👍 APPROVE", cx - 260, footY);
-  ctx.fillStyle = "#c7331d"; ctx.fillText("👎 REJECT", cx + 260, footY);
+  ctx.fillStyle = "#2e4460"; ctx.fillText("○ APPROVE", cx - 260, footY);
+  ctx.fillStyle = "#c7331d"; ctx.fillText("× REJECT", cx + 260, footY);
   ctx.fillStyle = "#756e60";
   ctx.font = "700 48px system-ui, sans-serif";
   ctx.fillText("#SPENDCOURT", cx, footY + 85);
@@ -106,7 +109,7 @@ export async function shareCase(c: CaseRow, format: ShareFormat): Promise<void> 
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
   if (!blob) return;
   const file = new File([blob], `spend-court-${format}.png`, { type: "image/png" });
-  const text = `⚖️ ${c.item} — ${money(c.price, c.currency)} 👍 or 👎? #SPENDCOURT`;
+  const text = `${c.item} — ${money(c.price, c.currency)} ○ or ×? #SPENDCOURT`;
   if (navigator.canShare?.({ files: [file] })) {
     await navigator.share({ files: [file], text }).catch(() => undefined);
   } else {
