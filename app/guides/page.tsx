@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "Spend Court Guides",
     description: "Practical guides to stop impulse buying and decide purchases well.",
     url: `${SITE_URL}/guides`,
-    images: [{ url: "/og.jpg", width: 1080, height: 1080, alt: "Spend Court" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Spend Court" }],
   },
 };
 
@@ -59,10 +59,10 @@ export default function GuidesIndex() {
         ))}
       </nav>
       <p className="guide-cta">
-        Tempted by something right now? <a href="/">File a case</a> and let strangers decide.
+        Tempted by something right now? <a href="/?tab=ask">File a case</a> and let strangers decide.
       </p>
       <footer className="foot">
-        Essential cookies only · No tracking · <a href="/privacy">Privacy</a> ·{" "}
+        Essential cookies only · Cookieless analytics · <a href="/privacy">Privacy</a> ·{" "}
         <a href="/">Spend Court</a>
       </footer>
     </main>
