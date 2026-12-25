@@ -562,6 +562,11 @@ export default function Home() {
         </div>
       )}
 
+      <footer className="foot">
+        🍪 Essential cookies only · No tracking ·{" "}
+        <a href="/privacy">Privacy</a>
+      </footer>
+
       <nav className="tabs">
         <button className={tab === "vote" ? "on" : ""} onClick={() => setTab("vote")}>🗳️<span>VOTE</span></button>
         <button className={tab === "ask" ? "on" : ""} onClick={() => setTab("ask")}>➕<span>ASK</span></button>
