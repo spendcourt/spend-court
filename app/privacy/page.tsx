@@ -123,8 +123,9 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     title: "Contact",
     body: (
       <p>
-        Privacy questions or requests:{" "}
-        <a href="mailto:hongkonghilal2@gmail.com">hongkonghilal2@gmail.com</a>
+        Privacy questions or requests: message{" "}
+        <a href="https://www.instagram.com/spendcourt/">@spendcourt</a> on
+        Instagram or Threads.
       </p>
     ),
   },
