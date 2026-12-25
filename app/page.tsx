@@ -651,9 +651,65 @@ export default function Home() {
         </div>
       )}
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: "Spend Court",
+              url: "https://spend-court-2zc.pages.dev",
+              applicationCategory: "FinanceApplication",
+              operatingSystem: "Web",
+              description:
+                "File a spending case and strangers vote ○ APPROVE or × REJECT with reasons. Verdict in 6 hours; ties go to your wallet.",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "How does Spend Court work?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "File a case with the item, price, your plea, and a cheaper alternative. Strangers vote ○ APPROVE or × REJECT and must give a reason. The verdict arrives in 6 hours; ties go to your wallet.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Is Spend Court free?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. Voting and filing cases are free, no account is needed to vote, and the site uses essential cookies only with no tracking.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Are the cases on Spend Court real?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Seeded example cases are clearly labelled DEMO. Real cases filed by users are unlabelled and voted on live.",
+                  },
+                },
+              ],
+            },
+          ]),
+        }}
+      />
       <footer className="foot">
         Essential cookies only · No tracking ·{" "}
-        <a href="/privacy">Privacy</a>
+        <a href="/privacy">Privacy</a> · <a href="/guides">Guides</a>
+        <span className="foot-guides">
+          <a href="/guides/should-i-buy-it">Should I buy it?</a> ·{" "}
+          <a href="/guides/how-to-stop-impulse-buying">Stop impulse buying</a> ·{" "}
+          <a href="/guides/cooling-off-period-rule">Cooling-off rule</a> ·{" "}
+          <a href="/guides/no-buy-challenge-30-days">No-buy challenge</a> ·{" "}
+          <a href="/guides/travel-spending-decisions">Travel spending</a> ·{" "}
+          <a href="/guides/strangers-vs-friends-advice">Strangers vs friends</a>
+        </span>
       </footer>
 
       <nav className="tabs">
