@@ -412,9 +412,14 @@ export default function Home() {
           <span className="chip">{URGENCY_ICON[c.urgency]}</span>
           <span className="chip">{timeLeft(c.closes_at)}</span>
           <span className="chip">🗳️ {total}</span>
-          {verdict === "approved" && <span className="chip verdict-ok">✅ APPROVED</span>}
-          {verdict === "rejected" && <span className="chip verdict-no">🚫 REJECTED</span>}
         </div>
+        {verdict !== "open" && (
+          <div className="stamp-row">
+            <span className={`stamp ${verdict}`}>
+              {verdict === "approved" ? "承認 APPROVED" : "否決 REJECTED"}
+            </span>
+          </div>
+        )}
 
         <div className="bar"><div style={{ width: `${pct}%` }} /></div>
         <div className="pcts"><span className="a">👍 {pct}%</span><span className="r">{100 - pct}% 👎</span></div>
@@ -499,8 +504,10 @@ export default function Home() {
     <div className="wrap">
       {toast && <div className="toast">{toast}</div>}
       <header>
-        <div className="logo">⚖️</div>
+        <div className="vtext" aria-hidden="true">支出裁判</div>
+        <div className="enso"><div className="logo">⚖️</div></div>
         <h1>SPEND COURT</h1>
+        <div className="rule" aria-hidden="true" />
         <p>Strangers vote on your purchases.</p>
         {!live && <span className="mode">DEMO MODE — connect Supabase to go live</span>}
         {live && (
