@@ -1915,7 +1915,289 @@ export const GUIDES: Guide[] = [
     }
   ],
   related: ["subscription-audit", "stop-buying-clothes", "72-hour-rule"]
-}
+},
+  {
+    slug: "gym-membership-worth-it",
+    kanji: "鍛",
+    title: "Is a Gym Membership Worth It? Count Your Real Visits First",
+    description: "Is a gym membership worth it? Work out your true cost per visit, test the commute and contract, compare pay-as-you-go options, and decide before you sign.",
+    updated: "2026-12-25",
+    takeaways: [
+      "A gym membership is worth it only if your real visits, not your January intentions, make the cost per visit reasonable.",
+      "Divide the full contract cost by honest expected visits. Twice a week and twice a month are completely different purchases.",
+      "Distance beats equipment: the best gym is the one you will actually reach on a tired weekday.",
+      "Check joining fees, freeze rules, cancellation notice, and auto-renewal before the monthly price seduces you.",
+      "Trial passes and pay-as-you-go visits are the cheapest way to test a routine before committing for a year."
+    ],
+    sections: [
+      {
+        h: "Start with cost per visit, not cost per month",
+        paras: [
+          "Gyms sell memberships by the month because monthly prices feel small. Your body, however, only benefits on the days you attend, so the honest unit is cost per visit. A $50 monthly membership used eight times costs $6.25 per visit, which may be excellent value for equipment, classes, showers, and motivation. The same membership used twice costs $25 per visit, which is an expensive way to feel guilty. Before signing, estimate visits from your last three months of behaviour, not from the person you hope to become next Monday.",
+          "Include every charge in the calculation: joining fee, annual maintenance fee, towel or locker extras, parking, and the transport cost of getting there. Then compare that per-visit figure with pay-as-you-go entry, class packs, running outside, and home workouts. This is the same cost-per-use logic from [our should-I-buy-it framework](/guides/should-i-buy-it), applied to a recurring contract. If the membership wins only under heroic attendance assumptions, it does not win."
+        ]
+      },
+      {
+        h: "The commute decides more than the equipment",
+        paras: [
+          "Most memberships fail on logistics, not motivation. A beautiful gym twenty-five minutes away competes with rain, traffic, hunger, and a long workday; a plain gym five minutes from home or work only competes with your sofa. Map the real journey at the real time you would go, including changing, showering, and getting home. If a workout requires ninety minutes door to door, you will skip it on exactly the busy weeks when exercise would help most.",
+          "Visit at your intended training time before joining. A gym that is empty at noon may be unusable at 6 p.m., with queues for racks and no space in classes. Check cleanliness, broken machines, staff presence, and whether people like you seem comfortable there. Atmosphere is not vanity; feeling out of place is a reliable predictor of quitting. A trial week at peak hours tells you more than any tour with a salesperson."
+        ]
+      },
+      {
+        h: "What are you actually paying for?",
+        paras: [
+          "List the facilities you will use weekly, not the brochure. If you only need dumbbells, a bench, and a treadmill, a budget gym or home setup may deliver ninety percent of the benefit for a fraction of the price. If you will genuinely swim, take classes, use childcare, or train with specialised equipment, a premium club can be rational. The mistake is paying for a pool, sauna, climbing wall, and twenty class types while using one corner of the weights area twice a month.",
+          "Classes deserve special honesty. They add structure and social commitment, which many people need, but only if the timetable fits your life and booking is not a daily battle. Try the exact classes you plan to attend during a trial. Likewise, personal training can be valuable for technique and accountability, yet it transforms the maths; judge it as coaching, not as part of a cheap membership. Separate each cost and ask whether that component earns its place."
+        ],
+        list: [
+          "Equipment you will use every week, not someday",
+          "Classes at times you can realistically attend",
+          "Travel time door to door at peak hour",
+          "Extras you would pay for separately anyway"
+        ]
+      },
+      {
+        h: "Read the contract like it matters, because it does",
+        paras: [
+          "The monthly price is marketing; the contract is the product. Check the minimum term, notice period, cancellation method, freeze options for injury or travel, price increases, and whether the membership auto-renews into another fixed term. Some gyms make joining take two minutes and cancelling require a letter, a phone call during office hours, and thirty days' notice. That friction is deliberate, and it converts a few months of lost motivation into a year of payments.",
+          "Prefer monthly rolling contracts even at a slightly higher price if your routine is unproven. The premium buys an exit, and exits are valuable when jobs, health, and addresses change. If a discounted annual contract is tempting, calculate the saving against the risk: how many unused months erase the discount? Usually two or three. Our [subscription audit guide](/guides/subscription-audit) shows how recurring payments quietly survive long after the habit dies."
+        ]
+      },
+      {
+        h: "Test the routine before you buy the year",
+        paras: [
+          "The cheapest research is a short trial used honestly. Buy a week pass, a ten-visit pack, or one month with no long commitment, then train exactly as you plan to train. Do not perform a heroic trial week you cannot sustain; test the ordinary version, including one tired weekday and one weekend. Track attendance, travel time, queues, and how you feel afterwards. If you attend consistently when nobody is watching, a membership has evidence behind it.",
+          "Also test the free alternative in parallel. Two weeks of running, bodyweight training, or home dumbbells may reveal that you enjoy exercise but do not need a building for it. Or the opposite: you may discover that leaving home, seeing other people train, and having proper equipment is precisely what makes you consistent. Either answer saves money, because it replaces a guess with data. Apply a short [cooling-off period](/guides/cooling-off-period-rule) after the trial before signing anything annual."
+        ]
+      },
+      {
+        h: "When a membership is clearly worth it",
+        paras: [
+          "A membership is worth it when attendance is already proven, the gym is close, the facilities match your training, and the contract lets you leave. It is especially valuable if exercise protects your sleep, mood, back, or long-term health, and the gym is the environment where you reliably do it. In that case, do not let frugality talk you out of one of the highest-return purchases available. Cheap and unused is waste; fairly priced and used three times a week is a bargain.",
+          "It is not worth it when the purchase is really a promise to become a different person, the location is inconvenient, or the contract punishes you for changing your mind. Buying motivation rarely works because motivation was the missing ingredient in the first place. Build the smallest repeatable routine first, then let the membership support a habit that already exists rather than hoping the direct debit will create one."
+        ]
+      },
+      {
+        h: "Put the membership on trial in public",
+        paras: [
+          "If you are torn between the budget gym, the premium club, and training at home, [file a case on Spend Court](/?tab=ask) with the monthly price, contract length, distance, and how often you honestly expect to go. Strangers are excellent at spotting fantasy attendance because they have paid for it themselves. Their reasons will usually focus on the commute and cancellation terms you were about to skim.",
+          "Then decide with your own health in charge. The goal is not the cheapest possible exercise; it is exercise you repeat for years. Pay for proximity, welcome, and equipment you use. Refuse to pay for brochure facilities, punishing contracts, and a January identity. A gym membership should make showing up easier every week, not make your bank statement heavier every month."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "How often do I need to go for a gym membership to be worth it?",
+        a: "Compare cost per visit with pay-as-you-go entry. If day passes cost $12 and membership is $48 a month, you need more than four visits monthly to beat paying per visit, before joining fees. Twice a week usually makes membership good value; twice a month rarely does."
+      },
+      {
+        q: "Is a cheap gym better than an expensive one?",
+        a: "Only if you use the same things. A cheap gym near home that you visit three times a week beats a premium club you visit twice a month. Pay extra only for facilities, classes, cleanliness, or atmosphere that measurably increase your attendance."
+      },
+      {
+        q: "Should I sign a 12-month gym contract for a discount?",
+        a: "Only after a trial proves your routine and you have read the cancellation, freeze, and renewal terms. If two or three unused months erase the discount, a rolling monthly contract is usually the safer purchase."
+      },
+      {
+        q: "What if I keep paying but never go?",
+        a: "Cancel or freeze according to the contract, then rebuild with pay-as-you-go visits or home training. Keeping the membership as motivation usually produces guilt, not attendance. Restart paying only when the routine exists without it."
+      }
+    ],
+    related: [
+      "should-i-buy-it",
+      "subscription-audit",
+      "cooling-off-period-rule"
+    ]
+  },
+  {
+    slug: "stop-eating-out",
+    kanji: "食",
+    title: "How to Stop Eating Out So Much Without Giving Up Restaurants",
+    description: "How to stop eating out so much: find your triggers, make home food easier than delivery, set a restaurant budget, and keep the meals that are actually worth it.",
+    updated: "2026-12-25",
+    takeaways: [
+      "Eating out usually leaks money through tired weekdays and delivery apps, not through memorable restaurant meals.",
+      "Count the true monthly total first; most people underestimate it by a wide margin.",
+      "Home food wins when it is faster and easier than ordering, so stock five-minute ingredients.",
+      "Keep a deliberate restaurant budget for meals with people and occasions you will remember.",
+      "Deleting saved cards and delivery apps adds friction exactly where impulse orders happen."
+    ],
+    sections: [
+      {
+        h: "Find out what eating out really costs you",
+        paras: [
+          "Before changing anything, add up one month of restaurants, takeaways, delivery fees, tips, coffee, and snacks bought because you were out. Separate them into three piles: meals with people you enjoyed, convenience food because you were tired or unprepared, and pure impulse orders you barely remember. Most people discover the second and third piles are the problem. That distinction matters, because the solution is not banning restaurants; it is removing the forgettable spending that crowds out the good meals.",
+          "Convert the total into something tangible: a weekend trip, a month of groceries, or progress on a debt. A $18 delivery lunch three times a week is over $200 a month before fees, and it rarely feels like a $200 decision because it arrives in small, tired moments. This is the same pattern behind [impulse buying](/guides/how-to-stop-impulse-buying): small charges, weak moments, and an app designed to remove every pause between hunger and payment."
+        ]
+      },
+      {
+        h: "Identify your trigger meals",
+        paras: [
+          "Eating out is usually triggered by a situation, not by a love of restaurants. Common triggers are arriving home exhausted with nothing ready, skipping lunch and becoming ravenous at 4 p.m., social pressure at work, a bad day that demands compensation, and scrolling delivery apps in bed. Write down your last ten orders and note the time, place, and mood. A pattern will appear, and each pattern has a cheaper counter-move that works better than generic willpower.",
+          "If weekday lunches are the leak, the fix is a packed lunch you actually like, not a virtuous salad you abandon by Wednesday. If late-night delivery is the leak, the fix is an evening snack at home and apps deleted before hunger peaks. If social meals are the leak, suggest cheaper venues or host sometimes. Treat the trigger, not your character. People who 'lack discipline' around food delivery often simply have an empty fridge and a very well-designed app."
+        ]
+      },
+      {
+        h: "Make home food faster than delivery",
+        paras: [
+          "Delivery wins on effort, so home food must compete on effort, not virtue. Keep a small arsenal of five-minute meals: eggs and toast, frozen dumplings, pasta with jarred sauce and frozen peas, rotisserie chicken with bagged salad, instant noodles upgraded with an egg and frozen vegetables, cheese and crackers with fruit. None of these needs to impress anyone. They need to be ready before the delivery app finishes loading, and satisfying enough that ordering feels unnecessary rather than forbidden.",
+          "Stock for your tired self, not your aspirational self. A fridge full of raw ingredients requiring forty minutes of cooking is a delivery order waiting to happen. Cook double portions twice a week, freeze single servings, and keep breakfast and lunch components visible. A short weekly shop built around three repeatable dinners beats an ambitious meal plan abandoned by Thursday. Simplicity repeated is what actually replaces takeaway."
+        ],
+        list: [
+          "Five-minute staples: eggs, frozen dumplings, pasta, soup, sandwich fillings",
+          "One cooked protein ready to reheat or slice",
+          "Frozen vegetables and fruit for instant upgrades",
+          "A snack you like, so hunger never becomes an emergency"
+        ]
+      },
+      {
+        h: "Remove the friction-free path to ordering",
+        paras: [
+          "Delivery apps store your card, your address, your favourites, and your weak moments. Delete the apps, remove saved payment details, and turn off promotional notifications that arrive precisely at dinner time. If you still want the option for genuine occasions, use the website and type the card number each time; that small pause is often enough for hunger to be solved by toast. Friction is not punishment, it is a checkpoint your calm self installs for your tired self.",
+          "Add a waiting rule for non-social orders: wait twenty minutes, drink water, and eat something small at home first. Many cravings shrink once immediate hunger is handled, and the order that survives the wait is at least deliberate. This is a miniature [cooling-off period](/guides/cooling-off-period-rule) applied to dinner. If you still order, order once, enjoy it, and skip the guilt; the system is meant to cut frequency, not create a shame cycle that ends in a binge."
+        ]
+      },
+      {
+        h: "Keep restaurants, on purpose",
+        paras: [
+          "A plan with no restaurants usually fails and takes the good meals down with the bad. Instead, set a monthly eating-out budget and spend it where it creates memory: dinner with friends, a place you have wanted to try, food you cannot cook at home, a celebration. When the budget is deliberate, you can enjoy those meals fully instead of feeling vaguely guilty about every coffee. Scarcity, chosen in advance, makes restaurant meals feel like events again rather than expensive defaults.",
+          "Choose venues with the same care as other purchases. A memorable meal in a neighbourhood restaurant often beats a forgettable expensive one chosen by habit. Lunch menus, sharing dishes, and skipping delivery markups all stretch the budget without reducing pleasure. Our [travel spending guide](/guides/travel-spending-decisions) makes a similar point: spend where it becomes memory, save where it only becomes routine. The goal is fewer, better meals out, not a joyless ban."
+        ]
+      },
+      {
+        h: "Handle work lunches and social pressure",
+        paras: [
+          "Work is where eating-out budgets go to die, because buying lunch is social and bringing food can feel like opting out. Compromise: bring lunch most days, join the group once a week, and make your packed lunch genuinely appealing with leftovers you enjoy. If colleagues order daily, suggest a walk or coffee instead of a full meal sometimes. Most people respect a simple 'I'm saving for a trip' far more than expected, and some will quietly copy you.",
+          "For social dinners, decide your spending before you arrive: a main course and one drink, for example, rather than discovering the bill at the end. Suggest places within your budget early, before the group defaults somewhere expensive. Hosting at home, picnics, and cooking together are not lesser options; they are often longer, cheaper, and more relaxed. Protecting your budget and keeping your friends are compatible goals when you offer alternatives instead of only refusals."
+        ]
+      },
+      {
+        h: "Let strangers judge the next order",
+        paras: [
+          "When a particular order tempts you — the $60 delivery for one, the third restaurant dinner this week — [file it as a case on Spend Court](/?tab=ask) with the price and your honest reason. Strangers will ask whether you are hungry, tired, celebrating, or just bored, and their bluntness is useful precisely because they do not share your craving. The six-hour verdict window also outlasts most hunger spikes, which is rather the point.",
+          "Track one month of results and compare it with your starting total. Move the difference somewhere visible: savings, debt, or a genuinely good restaurant meal. Eating out less works when the saved money becomes something you value and home food becomes easy. You are not giving up restaurants; you are demoting delivery from a daily habit to an occasional choice, and promoting the meals you will actually remember."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "How much can I save by eating out less?",
+        a: "It depends on your current total, which is why counting one month matters. Cutting three $18 delivery meals a week saves over $200 monthly before fees. Most people find the forgettable convenience orders, not special restaurant meals, are where the money goes."
+      },
+      {
+        q: "What if I hate cooking?",
+        a: "You do not need to love cooking; you need five-minute options that beat delivery on effort. Eggs, frozen dumplings, pasta, soup, rotisserie chicken, and sandwiches all count. Stock for your tired self and repeat simple meals without apology."
+      },
+      {
+        q: "Should I delete delivery apps completely?",
+        a: "Deleting apps and saved cards is one of the most effective steps because it restores friction at the exact moment of impulse. You can still order through a website for deliberate occasions; it will just take long enough to reconsider."
+      },
+      {
+        q: "How do I stop eating out without losing my social life?",
+        a: "Keep a deliberate restaurant budget for meals with people, join work lunches selectively, and suggest cheaper venues or hosting. Fewer, chosen meals protect both your budget and your friendships better than a total ban."
+      }
+    ],
+    related: [
+      "how-to-stop-impulse-buying",
+      "no-buy-challenge-30-days",
+      "cooling-off-period-rule"
+    ]
+  },
+  {
+    slug: "premium-economy-worth-it",
+    kanji: "席",
+    title: "Is Premium Economy Worth It? Price the Extra Legroom by the Hour",
+    description: "Is premium economy worth it? Compare legroom, seat width, sleep, baggage, and price per hour against economy and business class before you upgrade.",
+    updated: "2026-12-25",
+    takeaways: [
+      "Premium economy is worth it when the price gap is modest, the flight is long, and sleep or legroom genuinely matters to you.",
+      "Price the upgrade per hour: $300 extra on a 12-hour flight is $25 an hour; on a 4-hour flight it is $75 an hour.",
+      "The real product is space and sleep, not food. Judge seat pitch, width, recline, and cabin size first.",
+      "Check what is included: baggage, priority boarding, and change fees can close part of the gap with economy.",
+      "Compare against business class too; sometimes premium economy is priced close enough that business is the better buy."
+    ],
+    sections: [
+      {
+        h: "What premium economy actually buys",
+        paras: [
+          "Premium economy sits between economy and business: a wider seat, more legroom, deeper recline, a smaller cabin, and usually better food, baggage allowance, and priority boarding. What it does not buy is a lie-flat bed, lounge access on most airlines, or business-class service. That distinction decides its value. If your problem is knees, shoulders, and working on a laptop, premium economy solves it. If your problem is needing real sleep before a wedding or a workday, only business class truly solves it, as our [first class guide](/guides/first-class-worth-it) explains.",
+          "Products vary enormously by airline. Some premium economy seats are close to old business class; others are economy seats with a few extra inches and a nicer meal. Before paying, check the exact aircraft: seat pitch, width, recline, whether there is a leg rest, power and wifi, and how many seats share the cabin. A small cabin also means faster boarding, quieter surroundings, and fewer people competing for toilets, which matters more on overnight flights than any menu."
+        ]
+      },
+      {
+        h: "Price the upgrade by the hour",
+        paras: [
+          "The cleanest test is upgrade cost divided by flight hours. Paying $300 more for a twelve-hour flight costs $25 per hour of extra space; the same $300 on a four-hour flight costs $75 per hour, which is much harder to justify. Overnight hours count double in most people's honest accounting, because comfort then converts into sleep and a usable arrival day. A daytime flight where you watch films and arrive at dinner time rarely needs the same spending as a red-eye before a full schedule.",
+          "Also price it against the whole trip. A $400 upgrade inside a $3,000 holiday that protects the first two days may be rational; the same upgrade doubling the cost of a cheap weekend break probably is not. Think in cost per usable day, as in [our travel spending decisions guide](/guides/travel-spending-decisions): if better sleep saves a day you would otherwise lose to exhaustion, the upgrade is buying holiday time, not just legroom."
+        ],
+        list: [
+          "Under $20 per flight hour: usually easy to justify on long haul",
+          "$20–$40 per hour: depends on sleep, height, and arrival plans",
+          "Over $50 per hour: compare business class and extra-legroom economy seats",
+          "Short flights under five hours: rarely worth a large premium"
+        ]
+      },
+      {
+        h: "Compare the real alternatives",
+        paras: [
+          "Premium economy competes with more than standard economy. Extra-legroom economy seats, exit rows, and buying an empty neighbouring seat on some airlines can deliver much of the space for far less. Conversely, business class on sale, or booked with points, sometimes lands close enough to premium economy pricing that the lie-flat bed is worth the remaining difference. Always price all three cabins plus the seat-upgrade options before deciding; airlines count on you comparing only two.",
+          "Include the extras in each fare. Premium economy often bundles checked baggage, seat selection, priority boarding, and more flexible change rules that economy charges for separately. If you would buy those anyway, the true gap shrinks. If you travel hand-luggage only and do not care about boarding order, the gap is exactly as large as it looks. Honest comparison means pricing the trip you will actually take, not the brochure version."
+        ]
+      },
+      {
+        h: "Who gets the most value from it",
+        paras: [
+          "Tall travellers, people with back or knee issues, light sleepers, and anyone who must work or perform on arrival get disproportionate value from extra space. So do travellers on overnight flights where the alternative is arriving wrecked and losing a day. If you sleep easily anywhere, are comfortable in economy, and would rather spend the difference on hotels or experiences, premium economy is an expensive solution to a problem you do not have. Neither answer is more virtuous; they are different bodies and different trips.",
+          "Frequency matters too. A once-a-year long-haul trip can justify comfort that a monthly work flight cannot, because the annual total stays contained. But frequent flyers should check status and points earning, since premium cabins often earn more miles and tier points, quietly offsetting part of the price. Just do not let points you may never use justify cash you definitely spend; value miles at what you will realistically redeem them for."
+        ]
+      },
+      {
+        h: "When premium economy is poor value",
+        paras: [
+          "Short flights are the clearest no: under five hours, most people can endure economy and spend the savings at the destination. It is also poor value when the premium approaches business-class pricing, when the aircraft has an old or cramped premium cabin, or when the upgrade consumes money needed for the trip itself. A comfortable flight to a holiday you then cannot afford to enjoy is a misallocation, however nice the seat felt at 35,000 feet.",
+          "Watch for pricing tricks. Airlines sometimes price premium economy attractively on the outbound daytime leg and painfully on the return overnight leg, or the reverse. You can often mix cabins by direction, upgrading only the flight where sleep matters. Similarly, upgrade offers after booking fluctuate; a price you rejected at checkout may drop later, and a 'limited offer' email is marketing, not a deadline. A short [cooling-off period](/guides/cooling-off-period-rule) protects you from buying comfort in a panic."
+        ]
+      },
+      {
+        h: "Sleep, arrival day, and the hidden return",
+        paras: [
+          "The strongest argument for premium economy is not luxury; it is arriving functional. Better recline, fewer neighbours, and a quieter cabin can mean two extra hours of broken sleep, which is the difference between exploring on arrival day and collapsing until evening. If your trip is short, that recovered day may be worth more than any single activity you planned. Price the upgrade against the cost of the day it saves: hotel night, meals, and the experiences you would otherwise sleep through.",
+          "The weakest argument is status or fear of missing out. Nobody at your destination knows or cares which cabin you sat in, and the memory of a slightly wider seat fades faster than the memory of what the money could have bought on the ground. Be honest about which motive is operating. Comfort you will feel for twelve hours is a real purchase; impressing an imaginary audience is not, and strangers are very good at telling the difference."
+        ]
+      },
+      {
+        h: "Let strangers judge your upgrade",
+        paras: [
+          "Premium economy decisions are ideal Spend Court cases because the numbers are concrete and reasonable people disagree. [File a case](/?tab=ask) with the route, flight length, price difference, and whether you need to sleep or work on arrival. Voters will price it per hour, ask about your height, and point out the exit-row alternative you forgot. Their reasons arrive within six hours, well before most fares move.",
+          "Then book deliberately and enjoy whichever cabin you chose. Premium economy is worth it when modest money buys real space on a long flight and protects your arrival day. It is not worth it when a large premium buys a slightly nicer meal on a short hop. Price the hours, compare all three cabins, and let the maths — not the marketing — assign your seat."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Is premium economy worth it on long-haul flights?",
+        a: "Often yes, if the upgrade works out around $20–$40 per flight hour or less, the flight is overnight, and extra legroom helps you sleep. Price it per hour and against the value of arriving functional rather than losing a day to exhaustion."
+      },
+      {
+        q: "How much more should premium economy cost than economy?",
+        a: "There is no fixed fair price, but many travellers use per-hour maths: under $20 per hour is easy to justify on long haul, over $50 per hour deserves comparison with business class and extra-legroom economy seats. Always include baggage and fees you would pay anyway."
+      },
+      {
+        q: "Is premium economy better value than business class?",
+        a: "Premium economy usually offers the best space per dollar, while business class offers actual sleep in a lie-flat bed. If business is priced close to premium economy, business may be better value; if it costs three times more, premium economy is the rational middle."
+      },
+      {
+        q: "Does premium economy include lounge access?",
+        a: "Usually not. Most airlines reserve lounge access for business and first class or status holders, though policies vary. Check the exact fare rules, and see our lounge pass guide if a long layover makes lounge access part of your decision."
+      }
+    ],
+    related: [
+      "first-class-worth-it",
+      "travel-spending-decisions",
+      "lounge-pass-worth-it"
+    ]
+  }
 ];
 
 export const GUIDE_SLUGS = GUIDES.map((g) => g.slug);
