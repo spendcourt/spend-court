@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { DEMO_CASES } from "@/lib/demo-data";
 import { anonId, supabase } from "@/lib/supabase";
-import { shareCase } from "@/lib/share-card";
 import {
   money, timeLeft, verdictOf,
   type ActivityRow, type CaseRow, type CommentRow, type Currency,
@@ -225,6 +224,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("tab");
+    if (wanted === "ask" || wanted === "feed" || wanted === "mine") setTab(wanted);
     const id = anonId();
     setMe(id);
     void load(id);
@@ -442,7 +443,7 @@ export default function Home() {
           <span className="txt">
             {judgeName(cm) && <strong><Hanko char="裁" size={15} /> {judgeName(cm)} </strong>}
             {cm.body}
-            {cm.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>DEMO</span>}
+            {cm.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>例</span>}
           </span>
           <button className={`like${cm.liked_by_me ? " on" : ""}`}
             onClick={() => void likeComment(c, cm)} aria-label="Like"><HeartIcon on={cm.liked_by_me} /> {cm.likes || ""}</button>
@@ -474,7 +475,7 @@ export default function Home() {
         <p className="plea">“{c.plea}”</p>
         {c.alternative && <p className="alt"><Hanko char="換" size={15} color="#2e4460" /> {c.alternative}</p>}
         <div className="meta">
-          {c.is_demo && <span className="chip demo">DEMO</span>}
+          {c.is_demo && <span className="chip demo">例</span>}
           {judgeName(c) && <span className="chip"><Hanko char="裁" size={15} /> {judgeName(c)}</span>}
           {isMine(c) && !c.is_demo && <span className="chip"><Hanko char="私" size={15} color="#2e4460" /> Yours</span>}
           <span className="chip"><Hanko char={URGENCY_KANJI[c.urgency]} size={15} /></span>
@@ -495,9 +496,9 @@ export default function Home() {
         {verdict === "open" && !myVotes[c.id] && (
           <>
             <div className="vote">
-              <button className={`approve${pending[c.id] === "approve" ? " picked-approve" : ""}`}
+              <button aria-pressed={pending[c.id] === "approve"} className={`approve${pending[c.id] === "approve" ? " picked-approve" : ""}`}
                 onClick={() => setPending((p) => ({ ...p, [c.id]: "approve" }))}><Maru /> APPROVE</button>
-              <button className={`reject${pending[c.id] === "reject" ? " picked-reject" : ""}`}
+              <button aria-pressed={pending[c.id] === "reject"} className={`reject${pending[c.id] === "reject" ? " picked-reject" : ""}`}
                 onClick={() => setPending((p) => ({ ...p, [c.id]: "reject" }))}><Batsu /> REJECT</button>
             </div>
             {pending[c.id] && (
@@ -520,8 +521,8 @@ export default function Home() {
           })} aria-label="Comments"><CommentIcon /> {caseVotes.length + caseComments.length || ""}</button>
           <button className={follows.has(c.id) ? "on" : ""}
             onClick={() => void toggleFollow(c)} aria-label="Follow"><BellIcon off={!follows.has(c.id)} /></button>
-          <button onClick={() => void shareCase(c, "story")}><CameraIcon /> Story</button>
-          <button onClick={() => void shareCase(c, "threads")}><ThreadIcon /> Threads</button>
+          <button className="share" aria-label="Share to Instagram Story" onClick={() => void import("@/lib/share-card").then((m) => m.shareCase(c, "story"))}><CameraIcon /> Share · Story</button>
+          <button className="share" aria-label="Share to Threads" onClick={() => void import("@/lib/share-card").then((m) => m.shareCase(c, "threads"))}><ThreadIcon /> Share · Threads</button>
           <button title="Report" onClick={() => void report("case", c.id)} aria-label="Report"><FlagIcon /></button>
           {!isMine(c) && !c.is_demo &&
             <button title="Block author" onClick={() => void block(c.author_id)} aria-label="Block author"><BlockIcon /></button>}
@@ -538,7 +539,7 @@ export default function Home() {
                   <span className="txt">
                     {judgeName(v) && <strong><Hanko char="裁" size={15} /> {judgeName(v)} </strong>}
                     {v.reason}
-                    {v.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>DEMO</span>}
+                    {v.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>例</span>}
                   </span>
                   <button className={`like${v.liked_by_me ? " on" : ""}`}
                     onClick={() => void likeReason(v)} aria-label="Like"><HeartIcon on={v.liked_by_me} /> {v.likes || ""}</button>
@@ -565,18 +566,30 @@ export default function Home() {
     );
   }
 
+  const realCases = cases.filter((c) => !c.is_demo);
+  const realVotes = Object.values(votes).flat().filter((v) => !v.is_demo).length;
   const myCases = cases.filter(isMine);
   const myVerdicts = myCases.filter((c) => verdictOf(c) !== "open");
 
   return (
-    <div className="wrap">
-      {toast && <div className="toast">{toast}</div>}
+    <div className="wrap"><a className="skip" href="#cases">Skip to cases</a>
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
       <header>
         <div className="vtext" aria-hidden="true">支出裁判</div>
         <div className="enso"><div className="logo"><Hanko char="裁" size={44} /></div></div>
         <h1>SPEND COURT</h1>
         <div className="rule" aria-hidden="true" />
-        <p>Strangers vote on your purchases.</p>
+        <p>Before you buy it, let strangers judge it.</p>
+        <div className="hero-cta">
+          <button className="hero-primary" onClick={() => setTab("ask")}><Hanko char="問" size={20} /> FILE A CASE</button>
+          <a className="hero-secondary" href="#cases"><Maru size={18} /> Vote now</a>
+        </div>
+        <p className="honest">
+          Free · No account to vote · Verdict in 6h · Ties go to your wallet<br />
+          {realCases.length > 0
+            ? <>{realCases.length} real {realCases.length === 1 ? "case" : "cases"} · {realVotes} real votes · 例 examples labelled</>
+            : <>New court — be the first real case · 例 examples labelled</>}
+        </p>
         {!live && <span className="mode">DEMO MODE — connect Supabase to go live</span>}
         {live && (
           <div style={{ marginTop: 10 }}>
@@ -595,6 +608,7 @@ export default function Home() {
           onProfile={setProfile} />
       )}
 
+      <main id="cases">
       {(tab === "vote" || tab === "mine") && (
         <>
           {tab === "mine" && (
@@ -609,7 +623,7 @@ export default function Home() {
                 onClick={() => setMineView("verdicts")}><ScalesIcon size={16} /> {myVerdicts.length}</button>
             </div>
           )}
-          <input className="search" placeholder="Search…" value={query}
+          <input className="search" type="search" aria-label="Search cases" placeholder="Search cases…" value={query}
             onChange={(e) => setQuery(e.target.value)} />
           {visible.length === 0
             ? <div className="empty"><ScalesIcon size={36} /><p>{tab === "mine"
@@ -641,7 +655,7 @@ export default function Home() {
                 <span className="icon">{icon}</span>
                 <span className="grow">
                   <strong>{c?.item ?? a.detail}</strong>
-                  {a.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>DEMO</span>}
+                  {a.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>例</span>}
                   <div className="small">{a.kind === "verdict" ? a.detail.toUpperCase() : a.detail}</div>
                 </span>
                 <span className="small">{new Date(a.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
@@ -651,10 +665,18 @@ export default function Home() {
         </div>
       )}
 
+      </main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Spend Court",
+              url: "https://spend-court-2zc.pages.dev",
+              inLanguage: "en",
+            },
             {
               "@context": "https://schema.org",
               "@type": "WebApplication",
@@ -700,7 +722,7 @@ export default function Home() {
         }}
       />
       <footer className="foot">
-        Essential cookies only · No tracking ·{" "}
+        Essential cookies only · Cookieless analytics ·{" "}
         <a href="/privacy">Privacy</a> · <a href="/guides">Guides</a>
         <span className="foot-guides">
           <a href="/guides/should-i-buy-it">Should I buy it?</a> ·{" "}
@@ -714,15 +736,23 @@ export default function Home() {
           <a href="/guides/72-hour-rule">72 hour rule</a> ·{" "}
           <a href="/guides/buy-now-pay-later">Buy now pay later</a> ·{" "}
           <a href="/guides/subscription-audit">Subscription audit</a> ·{" "}
-          <a href="/guides/upgrade-phone">Upgrade your phone?</a>
+          <a href="/guides/upgrade-phone">Upgrade your phone?</a> ·{" "}
+          <a href="/guides/expensive-headphones">Expensive headphones?</a> ·{" "}
+          <a href="/guides/stop-buying-clothes">Stop buying clothes</a> ·{" "}
+          <a href="/guides/24-hour-rule-shopping">24 hour rule</a> ·{" "}
+          <a href="/guides/no-spend-weekend">No spend weekend</a> ·{" "}
+          <a href="/guides/travel-souvenir-budget">Souvenir budget</a> ·{" "}
+          <a href="/guides/travel-camera-worth-it">Travel camera worth it?</a> ·{" "}
+          <a href="/guides/impulse-buying-at-night">Impulse buying at night</a> ·{" "}
+          <a href="/guides/minimalism-spending">Minimalism spending</a>
         </span>
       </footer>
 
-      <nav className="tabs">
-        <button className={tab === "vote" ? "on" : ""} onClick={() => setTab("vote")}><Hanko char="票" size={22} color="#2e4460" /><span>VOTE</span></button>
-        <button className={tab === "ask" ? "on" : ""} onClick={() => setTab("ask")}><Hanko char="問" size={22} /><span>ASK</span></button>
-        <button className={tab === "feed" ? "on" : ""} onClick={() => setTab("feed")}><Hanko char="流" size={22} color="#2e4460" /><span>FEED</span></button>
-        <button className={tab === "mine" ? "on" : ""} onClick={() => setTab("mine")}><Hanko char="私" size={22} /><span>MINE</span></button>
+      <nav className="tabs" aria-label="Main">
+        <button aria-current={tab === "vote" ? "page" : undefined} className={tab === "vote" ? "on" : ""} onClick={() => setTab("vote")}><Hanko char="票" size={22} color="#2e4460" /><span>VOTE</span></button>
+        <button aria-current={tab === "ask" ? "page" : undefined} className={tab === "ask" ? "on" : ""} onClick={() => setTab("ask")}><Hanko char="問" size={22} /><span>ASK</span></button>
+        <button aria-current={tab === "feed" ? "page" : undefined} className={tab === "feed" ? "on" : ""} onClick={() => setTab("feed")}><Hanko char="流" size={22} color="#2e4460" /><span>FEED</span></button>
+        <button aria-current={tab === "mine" ? "page" : undefined} className={tab === "mine" ? "on" : ""} onClick={() => setTab("mine")}><Hanko char="私" size={22} /><span>MINE</span></button>
       </nav>
     </div>
   );

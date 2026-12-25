@@ -4,7 +4,7 @@
   --paper: #fffdf8;
   --ink: #23201c;
   --ink-soft: #45403a;
-  --muted: #756e60;
+  --muted: #655d4f;
   --line: #e2dac9;
   --line-soft: #ece5d5;
   --shu: #c7331d;
@@ -34,7 +34,7 @@ input, textarea, select { font: inherit; color: var(--ink); }
 button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
   outline: 2px solid var(--ai); outline-offset: 2px;
 }
-::placeholder { color: #a39a86; }
+::placeholder { color: #7d7462; }
 
 .wrap { max-width: 680px; margin: 0 auto; padding: 20px 18px 118px; position: relative; }
 
@@ -93,8 +93,8 @@ header p { color: var(--muted); font-size: 15px; letter-spacing: 1px; }
 .meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
 .chip { border: 1px solid var(--line); color: var(--ink-soft); border-radius: 999px;
   padding: 3px 11px; font-size: 13px; font-weight: 600; background: var(--washi); }
-.chip.demo { border-color: var(--shu); color: var(--shu-dark); letter-spacing: 2px;
-  font-weight: 800; background: transparent; }
+.chip.demo { border-color: var(--shu); color: var(--shu-dark); letter-spacing: 0;
+  font-weight: 700; background: transparent; font-size: 7px; padding: 0 3px; opacity: .7; }
 
 /* hanko stamp verdict */
 .stamp-row { display: flex; justify-content: flex-end; margin-top: 14px; }
@@ -237,3 +237,33 @@ label .hanko-icon { vertical-align: -3px; }
 .guide-cta-btn { display: inline-block; margin-top: 8px; background: var(--ink); color: var(--washi) !important;
   padding: 12px 28px; border-radius: 4px; text-decoration: none; letter-spacing: 2px; }
 .guide-related ul { list-style: none; padding-left: 0; }
+
+/* ---- conversion hero / honesty / a11y (optimisation pass) ---- */
+.skip { position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--washi);
+  padding:10px 16px; z-index:60; border-radius:0 0 4px 0; }
+.skip:focus { left:0; }
+header { padding-top:22px; }
+.enso { width:72px; height:72px; margin-bottom:10px; }
+.hero-cta { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:18px 0 12px; }
+.hero-primary { background:var(--shu); color:#fff; font-weight:800; letter-spacing:2px;
+  padding:15px 26px; border-radius:4px; font-size:17px; min-height:52px;
+  display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 24px -12px rgba(199,51,29,.7); }
+.hero-primary:active { background:var(--shu-dark); }
+.hero-secondary { border:1.5px solid var(--ai); color:var(--ai); font-weight:800; letter-spacing:1px;
+  padding:14px 22px; border-radius:4px; font-size:16px; min-height:52px; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px; background:var(--paper); }
+.honest { font-size:13px !important; line-height:1.7; letter-spacing:.4px !important; }
+.actions button { min-height:44px; padding:10px 16px; }
+.actions button.share { border-color:var(--ink); color:var(--ink); background:var(--paper); font-weight:800; }
+.like, .reply { min-height:44px; min-width:44px; padding:8px; }
+.vote button { min-height:56px; }
+.tabs button { min-height:56px; }
+.account-chip { min-height:44px; }
+@media (max-width:480px){
+  header{padding-top:16px} .enso{width:60px;height:60px}
+  .hero-primary,.hero-secondary{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important; scroll-behavior:auto !important}
+}
+html{scroll-behavior:smooth}
