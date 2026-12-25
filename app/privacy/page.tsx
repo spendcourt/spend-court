@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy 🔒 Spend Court",
+  title: "Privacy — Spend Court",
   description: "Essential cookies only. No tracking, no ads, no selling your data.",
 };
 
 const sections: { icon: string; title: string; body: React.ReactNode }[] = [
   {
-    icon: "🍪",
+    icon: "餅",
     title: "Cookies — essential only",
     body: (
       <>
-        <p>✅ Essential cookies only · No tracking.</p>
+        <p>○ Essential cookies only · No tracking.</p>
         <p>
           We use strictly necessary storage only: your sign-in session and a
           random anonymous ID in local storage, so the site remembers your
@@ -20,27 +20,27 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
           here needs your consent.
         </p>
         <p>
-          ❌ No analytics cookies. ❌ No advertising cookies. ❌ No tracking
+          × No analytics cookies. × No advertising cookies. × No tracking
           pixels. We never sell your data.
         </p>
       </>
     ),
   },
   {
-    icon: "📦",
+    icon: "集",
     title: "What we collect",
     body: (
       <ul>
-        <li>✉️ Email address — only if you sign in with a magic link</li>
-        <li>👨‍⚖️ Judge name — optional, shown publicly</li>
-        <li>⚖️ Cases you file, votes and reasons, comments</li>
-        <li>🔔 Cases you follow, ❤️ likes, 🚩 reports and blocks</li>
-        <li>🆔 A random anonymous ID if you use the site without an account</li>
+        <li>Email address — only if you sign in with a magic link</li>
+        <li>Judge name — optional, shown publicly</li>
+        <li>Cases you file, votes and reasons, comments</li>
+        <li>Cases you follow, likes, reports and blocks</li>
+        <li>A random anonymous ID if you use the site without an account</li>
       </ul>
     ),
   },
   {
-    icon: "🎯",
+    icon: "的",
     title: "Why — and our lawful basis",
     body: (
       <ul>
@@ -60,7 +60,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    icon: "👀",
+    icon: "公",
     title: "What is public",
     body: (
       <p>
@@ -72,20 +72,20 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    icon: "🤝",
+    icon: "託",
     title: "Who processes your data",
     body: (
       <ul>
         <li>
-          🗄️ Supabase — database and sign-in, hosted in the EU (Ireland
+          Supabase — database and sign-in, hosted in the EU (Ireland
           region)
         </li>
-        <li>☁️ Cloudflare — website hosting and delivery</li>
+        <li>Cloudflare — website hosting and delivery</li>
       </ul>
     ),
   },
   {
-    icon: "🗓️",
+    icon: "期",
     title: "How long we keep it",
     body: (
       <p>
@@ -97,13 +97,13 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    icon: "🛡️",
+    icon: "権",
     title: "Your rights",
     body: (
       <>
         <p>
           Under the GDPR you can ask for access, correction, deletion,
-          portability, or object to how we use your data. Email us and we
+          portability, or object to how we use your data. Message us (see Contact) and we
           will act on it.
         </p>
         <p>
@@ -114,12 +114,12 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    icon: "🧒",
+    icon: "子",
     title: "Children",
     body: <p>Spend Court is not directed at children.</p>,
   },
   {
-    icon: "✉️",
+    icon: "便",
     title: "Contact",
     body: (
       <p>
@@ -130,7 +130,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    icon: "🔄",
+    icon: "変",
     title: "Changes",
     body: (
       <p>
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
     <div className="wrap">
       <header>
         <div className="vtext" aria-hidden="true">プライバシー</div>
-        <div className="enso"><div className="logo">🔒</div></div>
+        <div className="enso"><div className="logo"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.2" fill="#c7331d" /><text x="12" y="17.4" textAnchor="middle" fontSize="14.5" fill="#faf7f0" fontFamily="Georgia,serif" fontWeight="600">秘</text></svg></div></div>
         <h1>PRIVACY</h1>
         <div className="rule" aria-hidden="true" />
         <p>Essential cookies only · No tracking · No ads</p>
@@ -155,14 +155,18 @@ export default function PrivacyPage() {
       {sections.map((s) => (
         <section className="card privacy" key={s.title}>
           <div className="item">
-            {s.icon} {s.title}
+            <svg className="hanko-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.2" fill="#c7331d" />
+              <text x="12" y="17.4" textAnchor="middle" fontSize="14.5" fill="#faf7f0"
+                fontFamily="'Hiragino Mincho ProN','Yu Mincho',Georgia,serif" fontWeight="600">{s.icon}</text>
+            </svg>{" "}{s.title}
           </div>
           <div className="privacy-body">{s.body}</div>
         </section>
       ))}
 
       <p className="privacy-back">
-        <Link href="/">⚖️ Back to Spend Court</Link>
+        <Link href="/">← Back to Spend Court</Link>
       </p>
     </div>
   );
