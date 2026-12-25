@@ -14,7 +14,7 @@ import {
 type Tab = "vote" | "ask" | "feed" | "mine";
 type MineView = "cases" | "votes" | "following" | "verdicts";
 
-const URGENCY_ICON: Record<Urgency, string> = { now: "🔥", soon: "⏳", later: "🐢" };
+const URGENCY_KANJI: Record<Urgency, string> = { now: "急", soon: "待", later: "緩" };
 
 /** Hanko stamp (判子) — vermillion rounded square, white 言 (speech) in mincho. */
 function CommentIcon({ size = 18 }: { size?: number }) {
@@ -28,6 +28,74 @@ function CommentIcon({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
+
+/** Japanese minimal icon set — thin ink strokes, vermillion/ai-iro, kanji hanko. No emoji UI. */
+const MINCHO = "'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',Georgia,serif";
+function Hanko({ char, size = 18, color = "#c7331d" }: { char: string; size?: number; color?: string }) {
+  return (
+    <svg className="hanko-icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="4.2" fill={color} />
+      <text x="12" y="17.4" textAnchor="middle" fontSize="14.5" fill="#faf7f0" fontFamily={MINCHO} fontWeight="600">{char}</text>
+    </svg>
+  );
+}
+function Line({ d, size = 18, fill = "none" }: { d: string; size?: number; fill?: string }) {
+  return (
+    <svg className="line-icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+      fill={fill} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+const HeartIcon = ({ on = false }: { on?: boolean }) => (
+  <Line fill={on ? "#c7331d" : "none"} d="M12 20s-7.5-4.6-9.3-9C1.3 7.7 3.2 4.5 6.4 4.5c2 0 3.7 1.1 5.6 3.4 1.9-2.3 3.6-3.4 5.6-3.4 3.2 0 5.1 3.2 3.7 6.5C19.5 15.4 12 20 12 20z" />
+);
+const FlagIcon = () => <Line d="M5 21V4m0 1h11l-2.5 3.5L16 12H5" />;
+const BellIcon = ({ off = false }: { off?: boolean }) => (
+  <svg className="line-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15L6 16zM10 21a2.2 2.2 0 0 0 4 0" />
+    {off && <path d="M4 4l16 16" stroke="#c7331d" />}
+  </svg>
+);
+const CameraIcon = () => (
+  <svg className="line-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="7" width="18" height="13" rx="2" /><circle cx="12" cy="13.5" r="3.5" /><path d="M8 7l1.5-2.5h5L16 7" />
+  </svg>
+);
+const ThreadIcon = () => (
+  <svg className="line-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <circle cx="12" cy="12" r="4" /><path d="M16 12a4 4 0 1 1-1.2 2.9M12 8c5 0 8 2.7 8 6.5 0 3-2 5-4.5 5" />
+  </svg>
+);
+const ReplyIcon = () => <Line d="M9 6L4 11l5 5M4 11h9a7 7 0 0 1 7 7v1" />;
+const SendIcon = () => <Line d="M4 12h15M13 5l7 7-7 7" />;
+const BlockIcon = () => (
+  <svg className="line-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <circle cx="12" cy="12" r="9" /><path d="M5.5 5.5l13 13" stroke="#c7331d" />
+  </svg>
+);
+const TrashIcon = () => <Line d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13" />;
+const ScalesIcon = ({ size = 18 }: { size?: number }) => (
+  <svg className="line-icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 4v13M7 20h10M12 6H5m7 0h7M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6zm14 0l-2.5 6a3.6 3.6 0 0 0 5 0L19 6z" />
+  </svg>
+);
+const Maru = ({ size = 20 }: { size?: number }) => (
+  <svg className="line-icon maru" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2e4460" strokeWidth="2.4">
+    <circle cx="12" cy="12" r="8.5" />
+  </svg>
+);
+const Batsu = ({ size = 20 }: { size?: number }) => (
+  <svg className="line-icon batsu" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="#c7331d" strokeWidth="2.4" strokeLinecap="round">
+    <path d="M5 5l14 14M19 5L5 19" />
+  </svg>
+);
 
 function demoCases(): CaseRow[] {
   const now = Date.now();
@@ -177,7 +245,7 @@ export default function Home() {
         if (!error) {
           localStorage.setItem(claimKey, "1");
           const n = (data?.cases ?? 0) + (data?.votes ?? 0) + (data?.follows ?? 0);
-          if (n > 0) say("📁 Saved to your account");
+          if (n > 0) say("Saved to your account");
         }
       }
       const { data: prof } = await db!.from("profiles").select("*").eq("id", u.id).maybeSingle();
@@ -230,14 +298,14 @@ export default function Home() {
   async function castVote(c: CaseRow) {
     const verdict = pending[c.id];
     const reason = (reasonDraft[c.id] ?? "").trim();
-    if (!verdict) return say("👍 or 👎 first");
-    if (reason.length < 2) return say("✍️ Why?");
+    if (!verdict) return say("○ or × first");
+    if (reason.length < 2) return say("Why?");
     const db = supabase();
     if (db && !c.is_demo) {
       const { error } = await db.from("votes").insert({
         case_id: c.id, voter_id: actor, user_id: uid, verdict, reason,
       });
-      if (error) return say(error.message.includes("rate_limited") ? "🐢 Slow down" : "⚠️ Try again");
+      if (error) return say(error.message.includes("rate_limited") ? "Slow down" : "Try again");
       await load(me, uid);
     } else {
       setCases((prev) => prev.map((x) => x.id === c.id ? {
@@ -252,7 +320,7 @@ export default function Home() {
       ] }));
     }
     setMyVotes((p) => ({ ...p, [c.id]: verdict }));
-    say(verdict === "approve" ? "👍 Counted" : "👎 Counted");
+    say(verdict === "approve" ? "○ Counted" : "× Counted");
   }
 
   async function likeReason(v: VoteRow) {
@@ -279,7 +347,7 @@ export default function Home() {
       const { error } = await db.from("comments").insert({
         case_id: c.id, parent_id: parentId, author_id: actor, user_id: uid, body,
       });
-      if (error) return say(error.message.includes("rate_limited") ? "🐢 Slow down" : "⚠️ Try again");
+      if (error) return say(error.message.includes("rate_limited") ? "Slow down" : "Try again");
       await load(me, uid);
     } else {
       const row: CommentRow = {
@@ -335,7 +403,7 @@ export default function Home() {
       if (on) next.delete(c.id); else next.add(c.id);
       return next;
     });
-    say(on ? "🔕 Unfollowed" : "🔔 Following — verdict in Mine");
+    say(on ? "Unfollowed" : "Following — verdict in Mine");
   }
 
   async function report(targetType: "case" | "vote" | "comment", targetId: string) {
@@ -343,23 +411,23 @@ export default function Home() {
     if (db) await db.from("reports").insert({
       reporter_id: actor, user_id: uid, target_type: targetType, target_id: targetId,
     });
-    say("🚩 Reported. Thanks.");
+    say("Reported. Thanks.");
   }
 
   async function block(authorId: string) {
     const db = supabase();
     if (db) await db.from("blocks").insert({ blocker_id: actor, user_id: uid, blocked_id: authorId });
     setBlocked((prev) => new Set(prev).add(authorId));
-    say("🚫 Blocked");
+    say("Blocked");
   }
 
   async function deleteCase(c: CaseRow) {
     const db = supabase();
-    if (!db || !uid) return say("👤 Sign in to delete your case");
-    if (!window.confirm(`🗑️ Delete “${c.item}”?`)) return;
+    if (!db || !uid) return say("Sign in to delete your case");
+    if (!window.confirm(`Delete “${c.item}”?`)) return;
     const { error } = await db.from("cases").delete().eq("id", c.id);
-    if (error) return say("⚠️ Try again");
-    say("🗑️ Deleted");
+    if (error) return say("Try again");
+    say("Deleted");
     await load(me, uid);
   }
 
@@ -370,20 +438,20 @@ export default function Home() {
     return rows.filter((r) => !blocked.has(r.author_id)).map((cm) => (
       <div key={cm.id} className={depth ? "replies" : undefined}>
         <div className="comment">
-          <span aria-label="Comments">{cm.is_demo ? "🤖" : <CommentIcon />}</span>
+          <span aria-label="Comments">{cm.is_demo ? <Hanko char="例" /> : <CommentIcon />}</span>
           <span className="txt">
-            {judgeName(cm) && <strong>👨‍⚖️ {judgeName(cm)} </strong>}
+            {judgeName(cm) && <strong><Hanko char="裁" size={15} /> {judgeName(cm)} </strong>}
             {cm.body}
             {cm.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>DEMO</span>}
           </span>
           <button className={`like${cm.liked_by_me ? " on" : ""}`}
-            onClick={() => void likeComment(c, cm)}>❤️ {cm.likes || ""}</button>
+            onClick={() => void likeComment(c, cm)} aria-label="Like"><HeartIcon on={cm.liked_by_me} /> {cm.likes || ""}</button>
           <button className="reply" onClick={() => {
             setReplyTo((p) => ({ ...p, [c.id]: cm.id }));
             setOpen((p) => new Set(p).add(c.id));
-          }}>↩️</button>
+          }} aria-label="Reply"><ReplyIcon /></button>
           <button className="reply" title="Report"
-            onClick={() => void report("comment", cm.id)}>🚩</button>
+            onClick={() => void report("comment", cm.id)} aria-label="Report"><FlagIcon /></button>
         </div>
         {renderComments(c, cm.replies, depth + 1)}
       </div>
@@ -404,14 +472,14 @@ export default function Home() {
           <div className="price">{money(c.price, c.currency)}</div>
         </div>
         <p className="plea">“{c.plea}”</p>
-        {c.alternative && <p className="alt">🔁 {c.alternative}</p>}
+        {c.alternative && <p className="alt"><Hanko char="換" size={15} color="#2e4460" /> {c.alternative}</p>}
         <div className="meta">
           {c.is_demo && <span className="chip demo">DEMO</span>}
-          {judgeName(c) && <span className="chip">👨‍⚖️ {judgeName(c)}</span>}
-          {isMine(c) && !c.is_demo && <span className="chip">📁 Yours</span>}
-          <span className="chip">{URGENCY_ICON[c.urgency]}</span>
+          {judgeName(c) && <span className="chip"><Hanko char="裁" size={15} /> {judgeName(c)}</span>}
+          {isMine(c) && !c.is_demo && <span className="chip"><Hanko char="私" size={15} color="#2e4460" /> Yours</span>}
+          <span className="chip"><Hanko char={URGENCY_KANJI[c.urgency]} size={15} /></span>
           <span className="chip">{timeLeft(c.closes_at)}</span>
-          <span className="chip">🗳️ {total}</span>
+          <span className="chip"><Hanko char="票" size={15} color="#2e4460" /> {total}</span>
         </div>
         {verdict !== "open" && (
           <div className="stamp-row">
@@ -422,43 +490,43 @@ export default function Home() {
         )}
 
         <div className="bar"><div style={{ width: `${pct}%` }} /></div>
-        <div className="pcts"><span className="a">👍 {pct}%</span><span className="r">{100 - pct}% 👎</span></div>
+        <div className="pcts"><span className="a"><Maru size={15} /> {pct}%</span><span className="r">{100 - pct}% <Batsu size={15} /></span></div>
 
         {verdict === "open" && !myVotes[c.id] && (
           <>
             <div className="vote">
               <button className={`approve${pending[c.id] === "approve" ? " picked-approve" : ""}`}
-                onClick={() => setPending((p) => ({ ...p, [c.id]: "approve" }))}>👍 APPROVE</button>
+                onClick={() => setPending((p) => ({ ...p, [c.id]: "approve" }))}><Maru /> APPROVE</button>
               <button className={`reject${pending[c.id] === "reject" ? " picked-reject" : ""}`}
-                onClick={() => setPending((p) => ({ ...p, [c.id]: "reject" }))}>👎 REJECT</button>
+                onClick={() => setPending((p) => ({ ...p, [c.id]: "reject" }))}><Batsu /> REJECT</button>
             </div>
             {pending[c.id] && (
               <div className="reason">
-                <input maxLength={240} placeholder="✍️ Why?"
+                <input maxLength={240} placeholder="Why?"
                   value={reasonDraft[c.id] ?? ""}
                   onChange={(e) => setReasonDraft((p) => ({ ...p, [c.id]: e.target.value }))}
                   onKeyDown={(e) => e.key === "Enter" && void castVote(c)} />
-                <button onClick={() => void castVote(c)}>⚖️</button>
+                <button onClick={() => void castVote(c)} aria-label="Cast vote"><ScalesIcon /></button>
               </div>
             )}
           </>
         )}
         {myVotes[c.id] && <p className="small" style={{ marginTop: 10 }}>
-          You: {myVotes[c.id] === "approve" ? "👍" : "👎"}</p>}
+          You: {myVotes[c.id] === "approve" ? <Maru size={15} /> : <Batsu size={15} />}</p>}
 
         <div className="actions">
           <button onClick={() => setOpen((p) => {
             const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n;
           })} aria-label="Comments"><CommentIcon /> {caseVotes.length + caseComments.length || ""}</button>
           <button className={follows.has(c.id) ? "on" : ""}
-            onClick={() => void toggleFollow(c)}>{follows.has(c.id) ? "🔔" : "🔕"}</button>
-          <button onClick={() => void shareCase(c, "story")}>📸 Story</button>
-          <button onClick={() => void shareCase(c, "threads")}>🧵 Threads</button>
-          <button title="Report" onClick={() => void report("case", c.id)}>🚩</button>
+            onClick={() => void toggleFollow(c)} aria-label="Follow"><BellIcon off={!follows.has(c.id)} /></button>
+          <button onClick={() => void shareCase(c, "story")}><CameraIcon /> Story</button>
+          <button onClick={() => void shareCase(c, "threads")}><ThreadIcon /> Threads</button>
+          <button title="Report" onClick={() => void report("case", c.id)} aria-label="Report"><FlagIcon /></button>
           {!isMine(c) && !c.is_demo &&
-            <button title="Block author" onClick={() => void block(c.author_id)}>🚫</button>}
+            <button title="Block author" onClick={() => void block(c.author_id)} aria-label="Block author"><BlockIcon /></button>}
           {isMine(c) && !c.is_demo && uid &&
-            <button title="Delete my case" onClick={() => void deleteCase(c)}>🗑️</button>}
+            <button title="Delete my case" onClick={() => void deleteCase(c)} aria-label="Delete my case"><TrashIcon /></button>}
         </div>
 
         {isOpen && (
@@ -466,29 +534,29 @@ export default function Home() {
             <div className="reasons">
               {caseVotes.slice(0, 20).map((v) => (
                 <div className="reason-row" key={v.id}>
-                  <span>{v.verdict === "approve" ? "👍" : "👎"}</span>
+                  <span>{v.verdict === "approve" ? <Maru size={16} /> : <Batsu size={16} />}</span>
                   <span className="txt">
-                    {judgeName(v) && <strong>👨‍⚖️ {judgeName(v)} </strong>}
+                    {judgeName(v) && <strong><Hanko char="裁" size={15} /> {judgeName(v)} </strong>}
                     {v.reason}
                     {v.is_demo && <span className="chip demo" style={{ marginLeft: 8 }}>DEMO</span>}
                   </span>
                   <button className={`like${v.liked_by_me ? " on" : ""}`}
-                    onClick={() => void likeReason(v)}>❤️ {v.likes || ""}</button>
+                    onClick={() => void likeReason(v)} aria-label="Like"><HeartIcon on={v.liked_by_me} /> {v.likes || ""}</button>
                   <button className="reply" title="Report"
-                    onClick={() => void report("vote", v.id)}>🚩</button>
+                    onClick={() => void report("vote", v.id)} aria-label="Report"><FlagIcon /></button>
                 </div>
               ))}
-              {caseVotes.length === 0 && <p className="small">🗳️ Be first.</p>}
+              {caseVotes.length === 0 && <p className="small"><Hanko char="票" size={15} color="#2e4460" /> Be first.</p>}
             </div>
             <div className="comments">
               {renderComments(c, caseComments)}
               <div className="reason">
                 <input maxLength={500}
-                  placeholder={replyTo[c.id] ? "↩️ Reply…" : "Comment…"}
+                  placeholder={replyTo[c.id] ? "Reply…" : "Comment…"}
                   value={commentDraft[c.id] ?? ""}
                   onChange={(e) => setCommentDraft((p) => ({ ...p, [c.id]: e.target.value }))}
                   onKeyDown={(e) => e.key === "Enter" && void addComment(c)} />
-                <button onClick={() => void addComment(c)}>➤</button>
+                <button onClick={() => void addComment(c)} aria-label="Send comment"><SendIcon /></button>
               </div>
             </div>
           </>
@@ -505,7 +573,7 @@ export default function Home() {
       {toast && <div className="toast">{toast}</div>}
       <header>
         <div className="vtext" aria-hidden="true">支出裁判</div>
-        <div className="enso"><div className="logo">⚖️</div></div>
+        <div className="enso"><div className="logo"><Hanko char="裁" size={44} /></div></div>
         <h1>SPEND COURT</h1>
         <div className="rule" aria-hidden="true" />
         <p>Strangers vote on your purchases.</p>
@@ -513,8 +581,8 @@ export default function Home() {
         {live && (
           <div style={{ marginTop: 10 }}>
             <button className="account-chip" onClick={() => setTab("mine")}>
-              {user ? `👨‍⚖️ ${profile?.judge_name ?? "Judge"} · 📁 ${myCases.length}`
-                    : "👤 Sign in · save your cases"}
+              {user ? <><Hanko char="裁" size={16} /> {profile?.judge_name ?? "Judge"} · {myCases.length}</>
+                    : <><Hanko char="私" size={16} color="#2e4460" /> Sign in · save your cases</>}
             </button>
           </div>
         )}
@@ -532,23 +600,23 @@ export default function Home() {
           {tab === "mine" && (
             <div className="pills mine-pills">
               <button className={mineView === "cases" ? "on" : ""}
-                onClick={() => setMineView("cases")}>📁 {myCases.length}</button>
+                onClick={() => setMineView("cases")}><Hanko char="案" size={16} color="#2e4460" /> {myCases.length}</button>
               <button className={mineView === "votes" ? "on" : ""}
-                onClick={() => setMineView("votes")}>🗳️ {Object.keys(myVotes).length}</button>
+                onClick={() => setMineView("votes")}><Hanko char="票" size={16} color="#2e4460" /> {Object.keys(myVotes).length}</button>
               <button className={mineView === "following" ? "on" : ""}
-                onClick={() => setMineView("following")}>🔔 {follows.size}</button>
+                onClick={() => setMineView("following")}><BellIcon /> {follows.size}</button>
               <button className={mineView === "verdicts" ? "on" : ""}
-                onClick={() => setMineView("verdicts")}>⚖️ {myVerdicts.length}</button>
+                onClick={() => setMineView("verdicts")}><ScalesIcon size={16} /> {myVerdicts.length}</button>
             </div>
           )}
-          <input className="search" placeholder="🔍 Search…" value={query}
+          <input className="search" placeholder="Search…" value={query}
             onChange={(e) => setQuery(e.target.value)} />
           {visible.length === 0
-            ? <div className="empty">⚖️<p>{tab === "mine"
-                ? mineView === "cases" ? "➕ File your first case"
-                : mineView === "votes" ? "🗳️ Vote on a case first"
-                : mineView === "following" ? "🔕 Follow a case to track it"
-                : "⏳ No verdicts yet — 6h per case"
+            ? <div className="empty"><ScalesIcon size={36} /><p>{tab === "mine"
+                ? mineView === "cases" ? "File your first case"
+                : mineView === "votes" ? "Vote on a case first"
+                : mineView === "following" ? "Follow a case to track it"
+                : "No verdicts yet — 6h per case"
                 : "No cases yet."}</p></div>
             : visible.map(caseCard)}
         </>
@@ -560,13 +628,14 @@ export default function Home() {
 
       {tab === "feed" && (
         <div className="card">
-          {activity.length === 0 && <div className="empty">📡<p>Quiet… for now.</p></div>}
+          {activity.length === 0 && <div className="empty"><Hanko char="流" size={36} color="#2e4460" /><p>Quiet… for now.</p></div>}
           {activity.map((a, i) => {
             const c = cases.find((x) => x.id === a.case_id);
             const icon = a.kind === "vote"
-              ? (a.detail === "approve" ? "👍" : "👎")
+              ? (a.detail === "approve" ? <Maru size={22} /> : <Batsu size={22} />)
               : a.kind === "comment" ? <CommentIcon size={24} />
-              : a.kind === "verdict" ? (a.detail === "approved" ? "✅" : "🚫") : "⚖️";
+              : a.kind === "verdict" ? (a.detail === "approved" ? <Hanko char="承" size={24} color="#2e4460" /> : <Hanko char="否" size={24} />)
+              : <ScalesIcon size={24} />;
             return (
               <div className="feed-row" key={`${a.case_id}-${a.created_at}-${i}`}>
                 <span className="icon">{icon}</span>
@@ -583,15 +652,15 @@ export default function Home() {
       )}
 
       <footer className="foot">
-        🍪 Essential cookies only · No tracking ·{" "}
+        Essential cookies only · No tracking ·{" "}
         <a href="/privacy">Privacy</a>
       </footer>
 
       <nav className="tabs">
-        <button className={tab === "vote" ? "on" : ""} onClick={() => setTab("vote")}>🗳️<span>VOTE</span></button>
-        <button className={tab === "ask" ? "on" : ""} onClick={() => setTab("ask")}>➕<span>ASK</span></button>
-        <button className={tab === "feed" ? "on" : ""} onClick={() => setTab("feed")}>📡<span>FEED</span></button>
-        <button className={tab === "mine" ? "on" : ""} onClick={() => setTab("mine")}>🔔<span>MINE</span></button>
+        <button className={tab === "vote" ? "on" : ""} onClick={() => setTab("vote")}><Hanko char="票" size={22} color="#2e4460" /><span>VOTE</span></button>
+        <button className={tab === "ask" ? "on" : ""} onClick={() => setTab("ask")}><Hanko char="問" size={22} /><span>ASK</span></button>
+        <button className={tab === "feed" ? "on" : ""} onClick={() => setTab("feed")}><Hanko char="流" size={22} color="#2e4460" /><span>FEED</span></button>
+        <button className={tab === "mine" ? "on" : ""} onClick={() => setTab("mine")}><Hanko char="私" size={22} /><span>MINE</span></button>
       </nav>
     </div>
   );
@@ -611,9 +680,9 @@ function AskForm({ actor, userId, live, signedIn, say, onDone }: {
 
   async function submit() {
     const p = Number(price);
-    if (item.trim().length < 2) return say("🛍️ What?");
-    if (!p || p <= 0) return say("💸 Price?");
-    if (plea.trim().length < 2) return say("✍️ Why?");
+    if (item.trim().length < 2) return say("What?");
+    if (!p || p <= 0) return say("Price?");
+    if (plea.trim().length < 2) return say("Why?");
     setBusy(true);
     const db = supabase();
     if (db) {
@@ -622,24 +691,24 @@ function AskForm({ actor, userId, live, signedIn, say, onDone }: {
         alternative: alternative.trim() || null, urgency, author_id: actor, user_id: userId,
       });
       setBusy(false);
-      if (error) return say(error.message.includes("rate_limited") ? "🐢 Slow down" : "⚠️ Try again");
-      say("⚖️ Case filed — 6h");
+      if (error) return say(error.message.includes("rate_limited") ? "Slow down" : "Try again");
+      say("Case filed — 6h");
       await onDone();
     } else {
       setBusy(false);
-      say("⚖️ Demo mode — connect Supabase to file for real");
+      say("Demo mode — connect Supabase to file for real");
     }
   }
 
   return (
     <div className="card">
       <div className="field">
-        <label>🛍️ <span>ITEM</span></label>
+        <label><Hanko char="品" size={16} /> <span>ITEM</span></label>
         <input maxLength={80} placeholder="Espresso machine" value={item}
           onChange={(e) => setItem(e.target.value)} />
       </div>
       <div className="field">
-        <label>💸 <span>PRICE</span></label>
+        <label><Hanko char="値" size={16} /> <span>PRICE</span></label>
         <div className="pills" style={{ marginBottom: 8 }}>
           {(["USD", "GBP", "EUR"] as Currency[]).map((c) => (
             <button key={c} className={currency === c ? "on" : ""}
@@ -650,33 +719,33 @@ function AskForm({ actor, userId, live, signedIn, say, onDone }: {
           onChange={(e) => setPrice(e.target.value)} />
       </div>
       <div className="field">
-        <label>✍️ <span>WHY?</span></label>
+        <label><Hanko char="故" size={16} /> <span>WHY?</span></label>
         <textarea maxLength={240} rows={2} placeholder="I deserve it" value={plea}
           onChange={(e) => setPlea(e.target.value)} />
       </div>
       <div className="field">
-        <label>🔁 <span>CHEAPER?</span></label>
+        <label><Hanko char="換" size={16} color="#2e4460" /> <span>CHEAPER?</span></label>
         <input maxLength={160} placeholder="French press $25" value={alternative}
           onChange={(e) => setAlternative(e.target.value)} />
       </div>
       <div className="field">
-        <label>⏰ <span>WHEN?</span></label>
+        <label><Hanko char="時" size={16} /> <span>WHEN?</span></label>
         <div className="pills">
           {(["now", "soon", "later"] as Urgency[]).map((u) => (
             <button key={u} className={urgency === u ? "on" : ""}
-              onClick={() => setUrgency(u)}>{URGENCY_ICON[u]}</button>
+              onClick={() => setUrgency(u)} aria-label={u}><Hanko char={URGENCY_KANJI[u]} size={20} /></button>
           ))}
         </div>
       </div>
       <button className="primary" disabled={busy} onClick={() => void submit()}>
-        ⚖️ FILE CASE · 6h
+        <ScalesIcon /> FILE CASE · 6h
       </button>
       {!live && <p className="small" style={{ marginTop: 10, textAlign: "center" }}>
         DEMO MODE — connect Supabase to go live</p>}
       {live && !signedIn && <p className="small" style={{ marginTop: 10, textAlign: "center" }}>
-        👤 No account needed — sign in later and this case is saved to you</p>}
+        No account needed — sign in later and this case is saved to you</p>}
       {live && signedIn && <p className="small" style={{ marginTop: 10, textAlign: "center" }}>
-        📁 Saved to your account</p>}
+        Saved to your account</p>}
     </div>
   );
 }
@@ -700,7 +769,7 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
   if (!live)
     return (
       <div className="card account">
-        <div className="item">👤 Account</div>
+        <div className="item"><Hanko char="私" size={20} color="#2e4460" /> Account</div>
         <p className="small" style={{ marginTop: 6 }}>
           DEMO MODE — connect Supabase to enable accounts and saved cases.</p>
       </div>
@@ -708,7 +777,7 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
 
   async function signIn() {
     const e = email.trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return say("✉️ Email?");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return say("Email?");
     const db = supabase();
     if (!db) return;
     setBusy(true);
@@ -722,14 +791,14 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
     });
     setBusy(false);
     if (error) return say(error.message.toLowerCase().includes("rate")
-      ? "🐢 Too many links — wait a bit" : "⚠️ Try again");
+      ? "Too many links — wait a bit" : "Try again");
     setSent(true);
-    say("✉️ Magic link sent");
+    say("Magic link sent");
   }
 
   async function saveJudge() {
     const name = judge.trim().slice(0, 24);
-    if (name.length < 2 || !user) return say("👨‍⚖️ Name 2+ chars");
+    if (name.length < 2 || !user) return say("Name 2+ chars");
     const db = supabase();
     if (!db) return;
     setBusy(true);
@@ -737,42 +806,42 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
       .upsert({ id: user.id, judge_name: name, updated_at: new Date().toISOString() })
       .select("*").single();
     setBusy(false);
-    if (error) return say("⚠️ Try again");
+    if (error) return say("Try again");
     onProfile(data as ProfileRow);
     setEditing(false);
-    say("👨‍⚖️ Saved");
+    say("Saved");
   }
 
   async function signOut() {
     const db = supabase();
     if (db) await db.auth.signOut();
-    say("👋 Signed out — cases stay saved");
+    say("Signed out — cases stay saved");
   }
 
   if (!user)
     return (
       <div className="card account">
-        <div className="item">👤 Save your cases</div>
+        <div className="item"><Hanko char="私" size={20} color="#2e4460" /> Save your cases</div>
         <p className="small" style={{ marginTop: 6 }}>
-          📁 Cases, votes &amp; verdicts on every device. No password — magic link.
+          Cases, votes &amp; verdicts on every device. No password — magic link.
           Anything you filed anonymously here moves into your account.</p>
         {sent ? (
-          <p className="plea">✉️ Check <strong>{email.trim()}</strong> — tap the link, you&apos;re in.</p>
+          <p className="plea">Check <strong>{email.trim()}</strong> — tap the link, you&apos;re in.</p>
         ) : (
           <>
             <div className="field">
-              <label>✉️ <span>EMAIL</span></label>
+              <label><Hanko char="便" size={16} /> <span>EMAIL</span></label>
               <input type="email" autoComplete="email" placeholder="you@email.com"
                 value={email} onChange={(e) => setEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && void signIn()} />
             </div>
             <div className="field">
-              <label>👨‍⚖️ <span>JUDGE NAME (OPTIONAL)</span></label>
+              <label><Hanko char="裁" size={16} /> <span>JUDGE NAME (OPTIONAL)</span></label>
               <input maxLength={24} placeholder="Judge Waffles" value={judge}
                 onChange={(e) => setJudge(e.target.value)} />
             </div>
             <button className="primary" disabled={busy} onClick={() => void signIn()}>
-              ✉️ SEND MAGIC LINK
+              SEND MAGIC LINK
             </button>
           </>
         )}
@@ -782,26 +851,26 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
   return (
     <div className="card account">
       <div className="row">
-        <div className="item grow">👨‍⚖️ {profile?.judge_name ?? "Judge"}</div>
-        <button className="account-chip" onClick={() => void signOut()}>👋 Sign out</button>
+        <div className="item grow"><Hanko char="裁" size={20} /> {profile?.judge_name ?? "Judge"}</div>
+        <button className="account-chip" onClick={() => void signOut()}>Sign out</button>
       </div>
-      <p className="small" style={{ marginTop: 4 }}>{user.email} · 📁 saved to your account</p>
+      <p className="small" style={{ marginTop: 4 }}>{user.email} · saved to your account</p>
       <div className="meta">
-        <span className="chip">📁 {stats.cases} cases</span>
-        <span className="chip">🗳️ {stats.votes} votes</span>
-        <span className="chip">🔔 {stats.following} following</span>
-        <span className="chip">⚖️ {stats.verdicts} verdicts</span>
+        <span className="chip"><Hanko char="案" size={15} color="#2e4460" /> {stats.cases} cases</span>
+        <span className="chip"><Hanko char="票" size={15} color="#2e4460" /> {stats.votes} votes</span>
+        <span className="chip"><BellIcon /> {stats.following} following</span>
+        <span className="chip"><ScalesIcon size={15} /> {stats.verdicts} verdicts</span>
       </div>
       {editing ? (
         <div className="reason">
-          <input maxLength={24} placeholder="👨‍⚖️ Judge name" value={judge}
+          <input maxLength={24} placeholder="Judge name" value={judge}
             onChange={(e) => setJudge(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && void saveJudge()} />
-          <button disabled={busy} onClick={() => void saveJudge()}>💾</button>
+          <button disabled={busy} onClick={() => void saveJudge()} aria-label="Save"><Hanko char="存" size={18} /></button>
         </div>
       ) : (
         <div className="actions">
-          <button onClick={() => setEditing(true)}>✏️ Judge name</button>
+          <button onClick={() => setEditing(true)}><Hanko char="編" size={16} /> Judge name</button>
         </div>
       )}
     </div>

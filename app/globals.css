@@ -201,3 +201,11 @@ footer.foot a { color: var(--shu-dark); font-weight: 800; text-decoration: none;
   .item { font-size: 22px; }
   .card { padding: 20px 16px; }
 }
+
+/* Japanese icon set alignment */
+.hanko-icon, .line-icon { vertical-align: -3px; flex: none; }
+.like .line-icon { vertical-align: -3px; }
+.like.on { color: #c7331d; }
+.tabs button .hanko-icon { margin-bottom: 2px; }
+.chip .hanko-icon, .chip .line-icon { vertical-align: -2px; }
+label .hanko-icon { vertical-align: -3px; }
