@@ -16,6 +16,19 @@ type MineView = "cases" | "votes" | "following" | "verdicts";
 
 const URGENCY_ICON: Record<Urgency, string> = { now: "🔥", soon: "⏳", later: "🐢" };
 
+/** Japanese minimal fukidashi (吹き出し) — thin stroke, soft oval, two dots. */
+function CommentIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg className="comment-icon" width={size} height={size} viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" strokeWidth="1.5"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 3.6c4.9 0 8.8 3 8.8 6.9s-3.9 6.9-8.8 6.9c-1.2 0-2.3-.2-3.3-.5L4.2 19.4l1-3.5C3.9 14.6 3.2 12.6 3.2 10.5c0-3.9 3.9-6.9 8.8-6.9Z" />
+      <circle cx="9.4" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="14.6" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 function demoCases(): CaseRow[] {
   const now = Date.now();
   return DEMO_CASES.map((d, i) => ({
@@ -357,7 +370,7 @@ export default function Home() {
     return rows.filter((r) => !blocked.has(r.author_id)).map((cm) => (
       <div key={cm.id} className={depth ? "replies" : undefined}>
         <div className="comment">
-          <span>{cm.is_demo ? "🤖" : "💬"}</span>
+          <span aria-label="Comments">{cm.is_demo ? "🤖" : <CommentIcon />}</span>
           <span className="txt">
             {judgeName(cm) && <strong>👨‍⚖️ {judgeName(cm)} </strong>}
             {cm.body}
@@ -431,7 +444,7 @@ export default function Home() {
         <div className="actions">
           <button onClick={() => setOpen((p) => {
             const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n;
-          })}>💬 {caseVotes.length + caseComments.length || ""}</button>
+          })} aria-label="Comments"><CommentIcon /> {caseVotes.length + caseComments.length || ""}</button>
           <button className={follows.has(c.id) ? "on" : ""}
             onClick={() => void toggleFollow(c)}>{follows.has(c.id) ? "🔔" : "🔕"}</button>
           <button onClick={() => void shareCase(c, "story")}>📸 Story</button>
@@ -466,7 +479,7 @@ export default function Home() {
               {renderComments(c, caseComments)}
               <div className="reason">
                 <input maxLength={500}
-                  placeholder={replyTo[c.id] ? "↩️ Reply…" : "💬 Comment…"}
+                  placeholder={replyTo[c.id] ? "↩️ Reply…" : "Comment…"}
                   value={commentDraft[c.id] ?? ""}
                   onChange={(e) => setCommentDraft((p) => ({ ...p, [c.id]: e.target.value }))}
                   onKeyDown={(e) => e.key === "Enter" && void addComment(c)} />
@@ -545,7 +558,7 @@ export default function Home() {
             const c = cases.find((x) => x.id === a.case_id);
             const icon = a.kind === "vote"
               ? (a.detail === "approve" ? "👍" : "👎")
-              : a.kind === "comment" ? "💬"
+              : a.kind === "comment" ? <CommentIcon size={24} />
               : a.kind === "verdict" ? (a.detail === "approved" ? "✅" : "🚫") : "⚖️";
             return (
               <div className="feed-row" key={`${a.case_id}-${a.created_at}-${i}`}>
