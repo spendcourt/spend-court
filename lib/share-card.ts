@@ -44,7 +44,7 @@ export function drawShareCard(c: CaseRow, format: ShareFormat): HTMLCanvasElemen
 
   if (c.is_demo) {
     ctx.font = "700 40px system-ui, sans-serif"; ctx.fillStyle = "#c7331d";
-    ctx.fillText("• DEMO •", cx, y); y += 90;
+    ctx.fillText("• 例 •", cx, y); y += 90;
   }
 
   ctx.fillStyle = "#23201c";

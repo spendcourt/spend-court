@@ -45,7 +45,7 @@ export const GUIDES: Guide[] = [
         h: "Test 2: Cost per use, not sticker price",
         paras: [
           "Divide the price by the number of times you will realistically use the item in its life. A $240 pair of boots worn 120 times costs $2 per wear. A $60 novelty gadget used three times costs $20 per use. Suddenly the 'expensive' item is the bargain and the 'cheap' one is the waste. Be brutally honest about frequency: use your past behaviour, not your aspirational self. If you went to the gym four times last year, the home treadmill's cost per use is not low, whatever the sale price says.",
-          "Cost per use also handles quality. Cheap versions of frequently used things — shoes, mattresses, cookware, a work laptop — often cost more over time because they are replaced sooner and perform worse every day in between. The reverse is true for rare-use items: renting, borrowing, or buying the basic version usually wins. When you [file a case on Spend Court](/) you are asked for the price and your plea; voters instinctively apply cost-per-use reasoning, and their reasons often surface the usage estimate you were avoiding.",
+          "Cost per use also handles quality. Cheap versions of frequently used things — shoes, mattresses, cookware, a work laptop — often cost more over time because they are replaced sooner and perform worse every day in between. The reverse is true for rare-use items: renting, borrowing, or buying the basic version usually wins. When you [file a case on Spend Court](/?tab=ask) you are asked for the price and your plea; voters instinctively apply cost-per-use reasoning, and their reasons often surface the usage estimate you were avoiding.",
         ],
         list: [
           "Daily-use items: buy quality, optimise cost per use.",
@@ -72,7 +72,7 @@ export const GUIDES: Guide[] = [
         h: "The five-minute written case",
         paras: [
           "Writing is the cheapest decision tool available. Before any purchase over your personal threshold — pick a number, say $50 or $100 — write four lines: what it is, what it costs in total, why you want it, and what the cheaper alternative is. Weak purchases collapse at the 'why' line, where 'because it's on sale' and 'because I had a bad week' look as thin on paper as they are. Strong purchases get stronger, because the reasons hold up.",
-          "This written case is literally the Spend Court format. You [post the item, price, plea, and alternative](/), and strangers vote ○ APPROVE or × REJECT with reasons over six hours. The six-hour window is deliberate: long enough for the impulse to cool and for votes to arrive, short enough that a genuinely time-sensitive purchase is not ruined. Ties go to your wallet. Whether you use the site or a notebook, the act of stating your case to an audience — even an imaginary one — is what does the work.",
+          "This written case is literally the Spend Court format. You [post the item, price, plea, and alternative](/?tab=ask), and strangers vote ○ APPROVE or × REJECT with reasons over six hours. The six-hour window is deliberate: long enough for the impulse to cool and for votes to arrive, short enough that a genuinely time-sensitive purchase is not ruined. Ties go to your wallet. Whether you use the site or a notebook, the act of stating your case to an audience — even an imaginary one — is what does the work.",
         ],
       },
       {
@@ -86,7 +86,7 @@ export const GUIDES: Guide[] = [
         h: "How Spend Court fits in",
         paras: [
           "Spend Court turns this framework into a habit with an audience. Filing a case forces the written step. The six-hour vote enforces the cooling-off step. Strangers supply the outside perspective that friends, as we explain in [strangers vs friends advice](/guides/strangers-vs-friends-advice), often cannot give honestly. And the verdict — approved or rejected, with reasons you can read — gives you a decision you can accept either way, because you watched it being made fairly.",
-          "You do not need an account to vote, and filing a case takes under a minute. Demo cases on the site are labelled DEMO so you can see the format without fake activity. Next time you are hovering over a checkout button asking 'should I buy it?', [file the case](/) instead and let the court decide. Your wallet keeps the money either way until the verdict arrives — and that pause alone is worth more than most discounts.",
+          "You do not need an account to vote, and filing a case takes under a minute. Demo cases on the site are labelled DEMO so you can see the format without fake activity. Next time you are hovering over a checkout button asking 'should I buy it?', [file the case](/?tab=ask) instead and let the court decide. Your wallet keeps the money either way until the verdict arrives — and that pause alone is worth more than most discounts.",
         ],
       },
     ],
@@ -136,7 +136,7 @@ export const GUIDES: Guide[] = [
         h: "Friction was removed on purpose",
         paras: [
           "One-click checkout, saved cards, buy-now-pay-later, free returns, and same-day delivery share one goal: minimise the seconds in which you might reconsider. Every removed step was a moment where your rational brain could intervene. The counter-strategy is to reintroduce friction deliberately. Remove saved payment details so buying requires finding your card. Log out of shopping apps. Delete the apps that trigger you most and use the website, where checkout is slower. Turn off sale notifications, which exist purely to manufacture urgency in your pocket.",
-          "Friction works because impulses are short-lived. The urge to buy a specific item typically peaks and fades within minutes to hours if it is not fed. You do not need to win an argument with yourself forever; you need to delay the transaction until the urge passes. Even a ten-minute delay — make tea, walk around the block, [file the purchase as a case](/) and read the first votes — changes outcomes measurably in everyday life, if not in controlled trials.",
+          "Friction works because impulses are short-lived. The urge to buy a specific item typically peaks and fades within minutes to hours if it is not fed. You do not need to win an argument with yourself forever; you need to delay the transaction until the urge passes. Even a ten-minute delay — make tea, walk around the block, [file the purchase as a case](/?tab=ask) and read the first votes — changes outcomes measurably in everyday life, if not in controlled trials.",
         ],
         list: [
           "Remove saved cards from browsers and shopping apps.",
@@ -163,7 +163,7 @@ export const GUIDES: Guide[] = [
         h: "Social proof, scarcity, and other design tricks",
         paras: [
           "Modern product pages are persuasion machines. 'Only 3 left' may mean three left at that price, in that warehouse, or nothing at all. Countdown timers often reset. Review counts are gamed, star ratings inflated, and 'people also bought' sections exist to expand your basket, not to help you. Influencer hauls are advertisements wearing the costume of friendship. None of this makes the products bad; it means the environment is adversarial, and your defences should be procedural rather than emotional.",
-          "Procedures beat persuasion. Decide your budget and criteria before opening the app. Compare the cheaper alternative every time — Spend Court literally requires you to name one when you [file a case](/). Read the one-star reviews first; they describe failure modes, while five-star reviews often describe delivery speed. And treat any deadline shorter than your cooling-off period as a reason to walk away, not to hurry: a seller who will not let you think is telling you what thinking would conclude.",
+          "Procedures beat persuasion. Decide your budget and criteria before opening the app. Compare the cheaper alternative every time — Spend Court literally requires you to name one when you [file a case](/?tab=ask). Read the one-star reviews first; they describe failure modes, while five-star reviews often describe delivery speed. And treat any deadline shorter than your cooling-off period as a reason to walk away, not to hurry: a seller who will not let you think is telling you what thinking would conclude.",
         ],
       },
       {
@@ -177,7 +177,7 @@ export const GUIDES: Guide[] = [
         h: "If impulse buying is hurting you",
         paras: [
           "For most people impulse buying is a habit, not a disorder, and friction plus delay fixes it. But if you are hiding purchases, borrowing to shop, or feeling genuine distress and loss of control, treat it seriously: talk to your bank about spending blocks, consider a trusted person holding you accountable, and look for local debt or behavioural support services. There is no shame in it; the entire retail industry is engineered against your self-control, and some people are more vulnerable to that engineering than others.",
-          "Start small either way. Pick one defence this week — remove saved cards, start the wish list, or [file your next temptation as a case](/) instead of checking out. Measure success by purchases avoided, not by perfection. Every impulse that fades during a delay is money that stays available for things you actually chose, which is the whole point.",
+          "Start small either way. Pick one defence this week — remove saved cards, start the wish list, or [file your next temptation as a case](/?tab=ask) instead of checking out. Measure success by purchases avoided, not by perfection. Every impulse that fades during a delay is money that stays available for things you actually chose, which is the whole point.",
         ],
       },
     ],
@@ -268,7 +268,7 @@ export const GUIDES: Guide[] = [
         h: "After day 30: keeping the gains",
         paras: [
           "Do not celebrate by buying the whole wish list. Review it cold, apply cost-per-use and total-cost tests, and buy at most the top item or two if they still make sense. Then convert the temporary rules into permanent light-touch ones: a 72-hour cooling-off period for non-essentials, a monthly discretionary budget, one no-buy week per quarter. The goal was never permanent abstinence; it was recalibrating your sense of normal spending, which drifts upward silently if never challenged.",
-          "And keep an accountability tool for the big temptations. When an item survives your wish list and still calls to you, [file it as a case on Spend Court](/) and let strangers vote with reasons. A month of no-buy discipline plus an outside verdict on the survivors is about as close to a foolproof spending system as exists — and it costs nothing, which is very much in the spirit of the challenge.",
+          "And keep an accountability tool for the big temptations. When an item survives your wish list and still calls to you, [file it as a case on Spend Court](/?tab=ask) and let strangers vote with reasons. A month of no-buy discipline plus an outside verdict on the survivors is about as close to a foolproof spending system as exists — and it costs nothing, which is very much in the spirit of the challenge.",
         ],
       },
     ],
@@ -358,7 +358,7 @@ export const GUIDES: Guide[] = [
       {
         h: "A six-hour cooling-off period, with witnesses",
         paras: [
-          "Spend Court compresses the cooling-off idea into six hours and adds an audience. You [file the case](/) — item, price, your plea, the cheaper alternative — and strangers vote ○ APPROVE or × REJECT, each vote requiring a written reason. Six hours is long enough for an evening impulse to fade and short enough for a same-day decision. The reasons are the real product: they say the things your calm self would say, in blunter language, before the money is gone.",
+          "Spend Court compresses the cooling-off idea into six hours and adds an audience. You [file the case](/?tab=ask) — item, price, your plea, the cheaper alternative — and strangers vote ○ APPROVE or × REJECT, each vote requiring a written reason. Six hours is long enough for an evening impulse to fade and short enough for a same-day decision. The reasons are the real product: they say the things your calm self would say, in blunter language, before the money is gone.",
           "Use the full system together: 72 hours for ordinary temptations, 30 days for big ones, and a Spend Court case whenever you want a verdict with witnesses. Waiting is not the opposite of enjoying money. It is how you make sure the enjoyment is real, chosen, and still there after the package arrives.",
         ],
       },
@@ -429,7 +429,7 @@ export const GUIDES: Guide[] = [
         h: "Lounges, fast tracks, and small luxuries",
         paras: [
           "Airport lounge passes, priority boarding, extra legroom, and fast-track security are all purchases of comfort and time in small units. Judge them by duration: a lounge pass on a one-hour layover is poor value; on a five-hour layover with food, drink, wifi, and a shower included, it can be cheaper than the terminal alternatives and far more pleasant. Extra legroom on a two-hour flight is a treat; on a twelve-hour overnight flight it is sleep, and sleep is the first day of your trip.",
-          "These micro-decisions are perfect Spend Court cases, because they are concrete, priced, and genuinely debatable. 'Lounge pass, $45, four-hour layover' will attract reasons on both sides that surface considerations you had not thought of. [File the case](/) before the trip, when you are calm, rather than at the airport, when you are tired and the marketing is loudest. That timing difference is the whole game, as [impulse buying psychology](/guides/how-to-stop-impulse-buying) explains.",
+          "These micro-decisions are perfect Spend Court cases, because they are concrete, priced, and genuinely debatable. 'Lounge pass, $45, four-hour layover' will attract reasons on both sides that surface considerations you had not thought of. [File the case](/?tab=ask) before the trip, when you are calm, rather than at the airport, when you are tired and the marketing is loudest. That timing difference is the whole game, as [impulse buying psychology](/guides/how-to-stop-impulse-buying) explains.",
         ],
       },
       {
@@ -449,7 +449,7 @@ export const GUIDES: Guide[] = [
       {
         h: "A simple travel spending system",
         paras: [
-          "Put it together: decide destination and total budget first. Compare flights door-to-door with cost per usable day. Book location and sleep quality before stars. Reserve anchor experiences, leave free space, and treat souvenirs with suspicion. For any single item over your threshold — an upgrade, a tour, a special hotel — apply a short cooling-off period or [file a Spend Court case](/) and let the verdict decide within six hours.",
+          "Put it together: decide destination and total budget first. Compare flights door-to-door with cost per usable day. Book location and sleep quality before stars. Reserve anchor experiences, leave free space, and treat souvenirs with suspicion. For any single item over your threshold — an upgrade, a tour, a special hotel — apply a short cooling-off period or [file a Spend Court case](/?tab=ask) and let the verdict decide within six hours.",
           "Travel is one of the best uses of money there is, which is precisely why it deserves deliberate decisions rather than either reckless splurging or joyless penny-pinching. Spend where it becomes memory, save where it only becomes stuff, and let strangers help you tell the difference before you pay.",
         ],
       },
@@ -534,7 +534,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Try the court",
         paras: [
-          "Next time you are about to buy something and find yourself composing a justification, that is the signal. [File it as a case on Spend Court](/) instead: item, price, plea, alternative. Strangers vote ○ APPROVE or × REJECT with reasons, verdict in six hours, ties go to your wallet. No account is needed to vote, and filing takes under a minute.",
+          "Next time you are about to buy something and find yourself composing a justification, that is the signal. [File it as a case on Spend Court](/?tab=ask) instead: item, price, plea, alternative. Strangers vote ○ APPROVE or × REJECT with reasons, verdict in six hours, ties go to your wallet. No account is needed to vote, and filing takes under a minute.",
           "Your friends will still be there for the decisions that need context and care. For the purchase in front of you right now, you do not need kindness. You need one honest stranger to ask the obvious question — and a court full of them is waiting.",
           "There is a final, quieter benefit worth naming. Every case you file and every verdict you accept trains a habit of pausing before spending, and habits compound. After a few months of written cases and stranger reasons, you start hearing the court's questions in your own head at the checkout — what is the cost per use, what is the cheaper alternative, would I still want this in three days? At that point the external system has become internal, which is the real goal. The court is scaffolding; the judgement it builds is yours to keep, and it will save you money long after any single verdict is forgotten.",
         ],
@@ -626,7 +626,7 @@ export const GUIDES: Guide[] = [
       h: "Put your lounge pass on trial",
       paras: [
         "Before you buy, state the case in one sentence: the pass price, your realistic visits, the cost per visit, and what each visit replaces. If that sentence sounds convincing without exaggeration, buy it and enjoy it. If it relies on phrases like 'I might travel more this year' or 'it was on sale', the honest verdict is probably no, or at most a single day pass for the one long layover you already have booked. Travel spending feels small in the moment and large in hindsight, so decide with the calendar open.",
-        "Still torn between the annual pass and paying as you go? That is exactly the kind of borderline call Spend Court exists for, so [file a case](/) with the price, your flight schedule and your home airport, and let strangers who owe you nothing vote on whether the maths holds up. For the bigger picture, read our guide to [travel spending decisions](/guides/travel-spending-decisions) and, if the pass is tied to a cabin upgrade, check whether [first class is worth it](/guides/first-class-worth-it) before you spend on both."
+        "Still torn between the annual pass and paying as you go? That is exactly the kind of borderline call Spend Court exists for, so [file a case](/?tab=ask) with the price, your flight schedule and your home airport, and let strangers who owe you nothing vote on whether the maths holds up. For the bigger picture, read our guide to [travel spending decisions](/guides/travel-spending-decisions) and, if the pass is tied to a cabin upgrade, check whether [first class is worth it](/guides/first-class-worth-it) before you spend on both."
       ]
     }
   ],
@@ -716,7 +716,7 @@ export const GUIDES: Guide[] = [
       h: "Put the headphones on trial",
       paras: [
         "Write the case plainly: the price, your realistic listening hours per week, what your current pair fails at, and what the new pair fixes. If the cost per hour is small and the fix is daily, the verdict is buy, and you can enjoy them without guilt. If the case leans on words like 'audiophile', 'endgame' or a sale deadline, while your actual listening is an hour here and there, the verdict is probably a cheaper pair or no pair at all until your current ones truly give up.",
-        "Want a second opinion from people with no stake in your decision? Head to Spend Court and [file a case](/) with the model, the price and how you listen, and let strangers vote on whether the upgrade earns its cost. Before you post, it is worth asking the broader question in [should I buy it](/guides/should-i-buy-it), because headphones are rarely the only tempting upgrade competing for the same money."
+        "Want a second opinion from people with no stake in your decision? Head to Spend Court and [file a case](/?tab=ask) with the model, the price and how you listen, and let strangers vote on whether the upgrade earns its cost. Before you post, it is worth asking the broader question in [should I buy it](/guides/should-i-buy-it), because headphones are rarely the only tempting upgrade competing for the same money."
       ]
     }
   ],
@@ -806,7 +806,7 @@ export const GUIDES: Guide[] = [
       h: "Put the upgrade on trial",
       paras: [
         "State the case in plain terms: the route, the flight length, the fare difference, the cost per hour, and what you gain over the next cabin down. If that sentence still sounds sensible, and the money does not hollow out the rest of the trip, book it and enjoy every minute. If the case depends on vague feelings of deserving it, a sale countdown, or comparing against a fare you would never pay, step down a cabin and spend the difference where you will actually notice it.",
-        "Still hovering over the payment button? Head to Spend Court and [file a case](/) with the route, the prices and what awaits you at arrival, and let strangers vote on whether the upgrade earns its cost. Pair it with our guide to [travel souvenir budgets](/guides/travel-souvenir-budget) if the trip budget is tight, because the seat, the souvenirs and the hotel all compete for the same money, and only one of them can win."
+        "Still hovering over the payment button? Head to Spend Court and [file a case](/?tab=ask) with the route, the prices and what awaits you at arrival, and let strangers vote on whether the upgrade earns its cost. Pair it with our guide to [travel souvenir budgets](/guides/travel-souvenir-budget) if the trip budget is tight, because the seat, the souvenirs and the hotel all compete for the same money, and only one of them can win."
       ]
     }
   ],
@@ -896,7 +896,7 @@ export const GUIDES: Guide[] = [
       h: "Put the next item on trial",
       paras: [
         "When a specific garment still tempts you after the audit, the waiting period and the outfit test, write the case down: what it replaces, three outfits it completes, its realistic cost per wear, and which trigger brought it to your attention. If the case reads like a genuine gap being filled, buy it and wear it with pleasure. If it reads like a mood, a discount or a fantasy version of your calendar, you have your answer, and the money stays where it can do more good.",
-        "Want an outside verdict before the item joins your wardrobe? Head to Spend Court and [file a case](/) with a photo, the price and what you already own that is similar, and let strangers vote on whether it earns a hanger. They have no sale to push and no mood to soothe, which makes them surprisingly good at spotting the difference between a gap and an urge. Pair the verdict with our guide on [how to stop impulse buying](/guides/how-to-stop-impulse-buying) if the urge keeps returning in new disguises."
+        "Want an outside verdict before the item joins your wardrobe? Head to Spend Court and [file a case](/?tab=ask) with a photo, the price and what you already own that is similar, and let strangers vote on whether it earns a hanger. They have no sale to push and no mood to soothe, which makes them surprisingly good at spotting the difference between a gap and an urge. Pair the verdict with our guide on [how to stop impulse buying](/guides/how-to-stop-impulse-buying) if the urge keeps returning in new disguises."
       ]
     }
   ],
@@ -986,7 +986,7 @@ export const GUIDES: Guide[] = [
       h: "Put the purchase on trial",
       paras: [
         "When the twenty-four hours are up, judge the item the way you would judge a friend's purchase: what problem does it solve, what does it replace, what does it cost in total, and would you still choose it over the other uses of that money? If it passes, buy it and enjoy it without a shred of guilt, because a purchase that survives a day of scrutiny is a decision, not a lapse. If it fails, delete it from the list and note the amount saved; watching that total grow is its own reward.",
-        "Some items will still leave you torn after a day, and that is precisely when an outside view helps. Head to Spend Court and [file a case](/) with the item, the price and your reason for wanting it, and let strangers vote while you wait. Their verdict, combined with your own cooler judgement tomorrow, is far more reliable than the urgency you felt in the shop. For the full framework behind the rule, start with [how to stop impulse buying](/guides/how-to-stop-impulse-buying) and build from there."
+        "Some items will still leave you torn after a day, and that is precisely when an outside view helps. Head to Spend Court and [file a case](/?tab=ask) with the item, the price and your reason for wanting it, and let strangers vote while you wait. Their verdict, combined with your own cooler judgement tomorrow, is far more reliable than the urgency you felt in the shop. For the full framework behind the rule, start with [how to stop impulse buying](/guides/how-to-stop-impulse-buying) and build from there."
       ]
     }
   ],
@@ -1088,7 +1088,7 @@ export const GUIDES: Guide[] = [
       h: "Making the final call at hour 72",
       paras: [
         "When the three days are up, read your original note before looking at the product page again. Ask whether you still want it, whether the price still fits this month's budget, and whether you would choose it over the other things that money could do. If the answer is yes across the board, buy it without guilt. The rule is meant to filter purchases, not ban them.",
-        "If you are still torn, that indecision is itself a signal worth respecting. You can delete the note, extend once with a specific reason, or [file a case](/) and let strangers vote on the evidence. For a broader framework, the [should I buy it](/guides/should-i-buy-it) guide walks through the questions that matter most before any purchase."
+        "If you are still torn, that indecision is itself a signal worth respecting. You can delete the note, extend once with a specific reason, or [file a case](/?tab=ask) and let strangers vote on the evidence. For a broader framework, the [should I buy it](/guides/should-i-buy-it) guide walks through the questions that matter most before any purchase."
       ]
     }
   ],
@@ -1190,7 +1190,7 @@ export const GUIDES: Guide[] = [
       h: "Review on Sunday night and decide what sticks",
       paras: [
         "Spend ten minutes on Sunday evening reviewing the experiment. Add up roughly what a normal weekend costs you and what this one cost. Note which moments were genuinely hard, which free activities you enjoyed, and which spending you did not miss at all. That last category is where lasting savings hide, because it shows which habits were running on autopilot.",
-        "You do not need to repeat a full no spend weekend every week for it to matter. One a month, or one free day each weekend, keeps the awareness alive. If a specific purchase from your wanted list still feels important on Monday, [file a case](/) and get outside opinions, or run it through the questions in [should I buy it](/guides/should-i-buy-it) before spending."
+        "You do not need to repeat a full no spend weekend every week for it to matter. One a month, or one free day each weekend, keeps the awareness alive. If a specific purchase from your wanted list still feels important on Monday, [file a case](/?tab=ask) and get outside opinions, or run it through the questions in [should I buy it](/guides/should-i-buy-it) before spending."
       ]
     }
   ],
@@ -1292,7 +1292,7 @@ export const GUIDES: Guide[] = [
       h: "A simple system for your next trip",
       paras: [
         "Put it together like this: one total budget, a named gift list with ceilings, a personal allowance, and a small reserve for one unexpected find. Track each purchase in a note on your phone as you go. When a category is spent, it is spent, and further browsing is just sightseeing. Most people find the constraint makes choosing more enjoyable, not less.",
-        "If you are staring at one expensive piece and cannot decide whether it earns its place in the bag, [file a case](/) and let strangers weigh the price against the story. For related decisions, read [is a travel camera worth it](/guides/travel-camera-worth-it) before buying gear for the trip, and [should I buy it](/guides/should-i-buy-it) for the general questions behind any purchase."
+        "If you are staring at one expensive piece and cannot decide whether it earns its place in the bag, [file a case](/?tab=ask) and let strangers weigh the price against the story. For related decisions, read [is a travel camera worth it](/guides/travel-camera-worth-it) before buying gear for the trip, and [should I buy it](/guides/should-i-buy-it) for the general questions behind any purchase."
       ]
     }
   ],
@@ -1388,7 +1388,7 @@ export const GUIDES: Guide[] = [
       h: "A decision you can defend either way",
       paras: [
         "Buy the camera if you can name the subjects your phone fails at, you passed the carrying test, and the full kit cost fits your budget across several trips. Skip it if your photos are mostly daylight and social, your bag is already full, or the purchase is really about an imagined version of yourself as a photographer. Both answers can be right; the wrong answer is buying and not carrying.",
-        "Still torn between two models or between renting and buying? You can [file a case](/) with the prices, your trip plans, and how often you shoot, and let strangers vote. Before the trip, also set a [travel souvenir budget](/guides/travel-souvenir-budget) so gear and gifts do not quietly compete, and check whether a [lounge pass is worth it](/guides/lounge-pass-worth-it) for the journey itself."
+        "Still torn between two models or between renting and buying? You can [file a case](/?tab=ask) with the prices, your trip plans, and how often you shoot, and let strangers vote. Before the trip, also set a [travel souvenir budget](/guides/travel-souvenir-budget) so gear and gifts do not quietly compete, and check whether a [lounge pass is worth it](/guides/lounge-pass-worth-it) for the journey itself."
       ]
     }
   ],
@@ -1484,7 +1484,7 @@ export const GUIDES: Guide[] = [
       h: "Decide, then commit either way",
       paras: [
         "Upgrade now if updates have ended, the battery or damage makes daily use miserable, repairs cost a large share of a replacement, or your work and photography genuinely need the improvement. Wait if the phone does its job, the frustrations are minor, and the desire arrived with a launch video. Either decision is defensible; drifting into a purchase you cannot explain is not.",
-        "If you are weighing two models or repair versus replace, [file a case](/) with the prices and your current phone's condition, and let strangers vote on the evidence. Afterwards, protect the decision: buy a decent case, keep the phone a year longer than feels fashionable, and put the money saved toward something you will notice more."
+        "If you are weighing two models or repair versus replace, [file a case](/?tab=ask) with the prices and your current phone's condition, and let strangers vote on the evidence. Afterwards, protect the decision: buy a decent case, keep the phone a year longer than feels fashionable, and put the money saved toward something you will notice more."
       ]
     }
   ],
@@ -1585,7 +1585,7 @@ export const GUIDES: Guide[] = [
     {
       h: "Let strangers judge the midnight cart",
       paras: [
-        "Sometimes you need a second opinion before the morning review, especially for a bigger purchase that feels urgent at night. You can [file a case](/) on Spend Court, explain the item, price, and why you want it, and let strangers vote with reasons. Their distance is useful: they are not tired, not targeted by the same advert, and not trying to justify the treat.",
+        "Sometimes you need a second opinion before the morning review, especially for a bigger purchase that feels urgent at night. You can [file a case](/?tab=ask) on Spend Court, explain the item, price, and why you want it, and let strangers vote with reasons. Their distance is useful: they are not tired, not targeted by the same advert, and not trying to justify the treat.",
         "Use the verdict as a pause, not as a command. If voters point out a duplicate you own, a hidden cost, or a cheaper alternative, that is valuable. If they approve and you still want it tomorrow, buy deliberately. Pair this with a [cooling-off period rule](/guides/cooling-off-period-rule) and the broader question of [should I buy it](/guides/should-i-buy-it) to keep nights calm and mornings clear."
       ]
     }
@@ -1687,7 +1687,7 @@ export const GUIDES: Guide[] = [
     {
       h: "Ask for a verdict before instalments decide for you",
       paras: [
-        "If a checkout page is pushing BNPL and you feel rushed, pause and [file a case](/) on Spend Court before you commit. State the full price, the instalment schedule, what else you are already repaying, and why you want the item now. Strangers can spot stacking, upgrade creep, and false urgency without sharing your checkout adrenaline.",
+        "If a checkout page is pushing BNPL and you feel rushed, pause and [file a case](/?tab=ask) on Spend Court before you commit. State the full price, the instalment schedule, what else you are already repaying, and why you want the item now. Strangers can spot stacking, upgrade creep, and false urgency without sharing your checkout adrenaline.",
         "Their vote is not financial advice, and it does not replace reading the provider terms. It is a structured pause. If the case looks weak in plain words, save first or skip it. If it still looks sensible tomorrow, choose the payment method calmly. That order, decision first and financing second, is how you avoid the buy now pay later trap. It also keeps the full price visible, which is the number your future budget must actually absorb, however the payments are divided at checkout. If the full price feels uncomfortable, that discomfort is information worth respecting before you sign up for a schedule."
       ]
     }
@@ -1789,7 +1789,7 @@ export const GUIDES: Guide[] = [
     {
       h: "Get a second opinion on borderline subscriptions",
       paras: [
-        "Some subscriptions survive because they represent identity: the language app for the fluent person you plan to become, or the gym platform for a routine that never started. If you cannot decide, [file a case](/) on Spend Court with the price, last use, and what you hope it will change. Strangers are good at separating genuine value from aspirational billing.",
+        "Some subscriptions survive because they represent identity: the language app for the fluent person you plan to become, or the gym platform for a routine that never started. If you cannot decide, [file a case](/?tab=ask) on Spend Court with the price, last use, and what you hope it will change. Strangers are good at separating genuine value from aspirational billing.",
         "Use their verdict to break the tie, then act the same day. Cancel, downgrade, or consciously keep with a review date. Repeat the full audit every quarter and a light check monthly. The goal is not zero subscriptions; it is a short list you can explain, afford, and actually enjoy using."
       ]
     }
@@ -1891,7 +1891,7 @@ export const GUIDES: Guide[] = [
     {
       h: "Let strangers test whether it earns its place",
       paras: [
-        "Before a purchase that might expand clutter, [file a case](/) on Spend Court and describe what you own already, where the new item will live, and what it replaces. Strangers can challenge duplicate logic and quality excuses without sharing your attachment to the product photo. Their questions often reveal whether you want the item or just the feeling of upgrading.",
+        "Before a purchase that might expand clutter, [file a case](/?tab=ask) on Spend Court and describe what you own already, where the new item will live, and what it replaces. Strangers can challenge duplicate logic and quality excuses without sharing your attachment to the product photo. Their questions often reveal whether you want the item or just the feeling of upgrading.",
         "Then decide with your own values in charge. Minimalism spending is not about impressing anyone with restraint; it is about keeping money, space, and attention for what matters. Buy deliberately, maintain what you keep, and let 'enough' become a practical standard rather than a deprivation slogan. Over months, those small deliberate choices compound into a home that is easier to run and a budget with room for generosity, rest, and plans that matter more than another parcel at the door."
       ]
     }
