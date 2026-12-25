@@ -145,8 +145,10 @@ export default function PrivacyPage() {
   return (
     <div className="wrap">
       <header>
-        <div className="logo">🔒</div>
+        <div className="vtext" aria-hidden="true">プライバシー</div>
+        <div className="enso"><div className="logo">🔒</div></div>
         <h1>PRIVACY</h1>
+        <div className="rule" aria-hidden="true" />
         <p>Essential cookies only · No tracking · No ads</p>
       </header>
 
