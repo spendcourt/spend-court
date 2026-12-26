@@ -2197,6 +2197,288 @@ export const GUIDES: Guide[] = [
       "travel-spending-decisions",
       "lounge-pass-worth-it"
     ]
+  },
+  {
+    slug: "smartwatch-worth-it",
+    kanji: "時",
+    title: "Is a Smartwatch Worth It? Count the Features You Will Actually Use",
+    description: "Is a smartwatch worth it? Compare health tracking, notifications, battery life, subscriptions, and total cost against a phone and a cheap fitness tracker first.",
+    updated: "2026-12-26",
+    takeaways: [
+      "A smartwatch is worth it only if it does jobs your phone cannot do well: wrist-based health tracking, hands-free payments, or leaving the phone behind.",
+      "Most people use three features daily — time, notifications, and step or workout tracking. Price those three, not the feature list.",
+      "Battery life is a feature. A watch that needs charging every night will eventually live on the charger instead of your wrist.",
+      "Total cost includes straps, possible cellular plans, health subscriptions, and replacement in three to five years.",
+      "A basic fitness tracker delivers most health benefits for a fraction of the price; a smartwatch must justify the gap."
+    ],
+    sections: [
+      {
+        h: "Start with the job, not the gadget",
+        paras: [
+          "Smartwatch marketing sells a lifestyle: marathon training, sleep optimisation, effortless payments, a phone-free run at dawn. Your actual life is the relevant spec sheet. Write down the three things you expect the watch to do every week, in plain language. 'Track my runs without carrying a phone' is a job. 'Know my sleep score' is a job. 'It looks cool and everyone at work has one' is also honest, but it belongs in the entertainment budget, judged like jewellery rather than equipment, using the same tests as [our should-I-buy-it framework](/guides/should-i-buy-it).",
+          "Then check whether your phone already does those jobs adequately. Phones count steps, track runs with GPS, play music, make payments, and show notifications. The watch wins only where the wrist location matters: heart-rate and sleep data collected while the phone sits elsewhere, a glance instead of pulling out a phone, or exercise without a bulky rectangle in your pocket. If none of your three jobs needs the wrist, you are buying a smaller, worse phone screen for several hundred dollars."
+        ]
+      },
+      {
+        h: "Health tracking: useful data or expensive anxiety?",
+        paras: [
+          "Modern smartwatches measure heart rate, workouts, sleep stages, blood oxygen, and sometimes ECG or temperature trends. The honest question is what decision the data changes. Runners who adjust training by heart-rate zones, people managing a known condition with their doctor, and anyone who genuinely goes to bed earlier after seeing sleep data get real value. Data you glance at for two weeks and then ignore is entertainment, and should be priced as such.",
+          "Accuracy deserves a caveat. Wrist sensors are good for trends and training zones, weaker for single readings, and sleep staging is an estimate rather than a medical measurement. Treat the watch as a coach with opinions, not a laboratory. If a cheap tracker or a chest strap gives you the specific metric you care about more accurately for less money, the smartwatch premium is buying notifications and apps, not better health. Decide which of those you actually want before paying for both."
+        ],
+        list: [
+          "Daily training with heart-rate zones: strong case for a watch.",
+          "Sleep trends you will act on: reasonable case.",
+          "Occasional step counting: a cheap tracker or phone is enough.",
+          "Medical concerns: talk to a doctor; a watch is not a diagnosis."
+        ]
+      },
+      {
+        h: "Notifications: convenience or a leash?",
+        paras: [
+          "The most-used smartwatch feature is usually notifications, and it cuts both ways. Glancing at your wrist to dismiss a message is genuinely convenient in meetings, while cooking, or when your phone is in another room. It is also a way to be interrupted more efficiently, all day, on your body. Many owners end up disabling most alerts within a month, keeping only calls and messages from a short list of people — which is sensible, but it shrinks the feature you paid for to something a much cheaper device can do.",
+          "Test your tolerance before buying. For one week, notice every time you pull out your phone just to check a notification, and ask whether a wrist glance would have been better or merely faster. If your phone already feels like a leash, strapping its alerts to your arm will not set you free. If you regularly miss important calls because your phone is buried in a bag, the watch solves a real, named problem — the strongest possible reason to buy anything."
+        ]
+      },
+      {
+        h: "Battery life decides whether you wear it",
+        paras: [
+          "A watch only works on your wrist, so charging friction is not a minor spec. Models that last a day need a nightly ritual, which conflicts directly with sleep tracking — you must choose between wearing it to bed and charging it. Models lasting several days to two weeks, often simpler sports watches, remove that conflict and tend to be worn more consistently, which makes their health data better simply because there is more of it.",
+          "Be honest about your charging habits with other devices. If your earbuds are always dead and your phone lives at 12 percent, a daily-charge watch will spend its life on the nightstand, and a dead smartwatch is worse than a cheap dumb one that tells the time for years. Match the battery to your behaviour, not to your intentions. This is cost-per-use thinking again: a watch worn 300 days a year is cheap at almost any price; a watch worn 40 days is expensive at any price."
+        ]
+      },
+      {
+        h: "The total cost nobody puts in the advert",
+        paras: [
+          "Add up the whole purchase: the watch, a strap you actually like, a screen protector or case if you are clumsy, a cellular plan if you want phone-free calls, and any health or fitness subscription the best features hide behind. Then divide by realistic years of use. Smartwatches age like phones, not like watches — batteries fade and software support ends — so three to five years is a fair lifespan, after which the replacement decision returns. A $400 watch with $10 a month of subscriptions costs over $700 across three years.",
+          "Compare that total with the alternatives honestly. A $60 fitness tracker covers steps, heart rate, sleep, and workout tracking. A traditional watch never needs charging and holds value better. Doing nothing costs zero and your phone keeps doing most jobs. The smartwatch must beat the best alternative, not the worst one. Our [subscription audit guide](/guides/subscription-audit) helps catch the recurring costs that quietly attach themselves to hardware like this."
+        ]
+      },
+      {
+        h: "Who should buy one, and who should skip",
+        paras: [
+          "Buy with confidence if you train several times a week and will use the metrics, if you want phone-free runs with music and payments, if wrist notifications solve a real problem at work, or if a doctor has suggested monitoring something the watch tracks well. These are weekly, named uses. The watch will be worn daily, charged willingly, and missed when forgotten — the signature of a good purchase.",
+          "Skip, or buy the cheap tracker instead, if your main reasons are novelty, a sale, or a vague intention to 'get healthier' without a specific habit attached. Intentions do not charge batteries. A useful test is the [72-hour rule](/guides/72-hour-rule): wait three days, and if the desire survives with your three jobs still clearly named, it is probably real. Gadget desire decays fast once the launch videos stop, which is exactly why waiting works."
+        ]
+      },
+      {
+        h: "Let strangers check your wrist math",
+        paras: [
+          "Smartwatch cases split opinion beautifully, which makes them perfect for Spend Court. [File a case](/?tab=ask) with the model, the full price including straps and subscriptions, and the three jobs you expect it to do weekly. Voters will ask whether a tracker does those jobs, whether you will really charge it nightly, and what happened to the last gadget you bought for motivation. Their reasons arrive within six hours, before the sale countdown pressures you.",
+          "If the court approves, buy the model that fits your charging habits and wear it daily without guilt. If it rejects, you have saved several hundred dollars and can revisit when a feature you genuinely need appears. A smartwatch is worth it when it earns its place on your wrist every day — not when it wins a spec-sheet comparison against a phone already in your pocket."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Is a smartwatch worth it if I already carry my phone everywhere?",
+        a: "Only if wrist-specific features matter to you: continuous heart-rate or sleep tracking, glanceable notifications, or workouts without the phone. If your phone already handles your needs, a smartwatch is mostly a second screen."
+      },
+      {
+        q: "Smartwatch or fitness tracker: which is better value?",
+        a: "A fitness tracker usually wins on value, covering steps, heart rate, sleep, and workouts for far less money with longer battery life. A smartwatch adds apps, payments, calls, and a better screen — pay for those only if you will use them weekly."
+      },
+      {
+        q: "How long does a smartwatch last?",
+        a: "Expect three to five years before battery wear and ended software support push you to replace it. Include that replacement cycle, plus straps and subscriptions, when calculating the true cost."
+      },
+      {
+        q: "Does a smartwatch actually improve health?",
+        a: "It can, if the data changes behaviour — training by heart-rate zones, sleeping earlier, moving more. The measurements are trend estimates, not medical readings, and ignored data improves nothing."
+      }
+    ],
+    related: [
+      "upgrade-phone",
+      "expensive-headphones",
+      "subscription-audit"
+    ]
+  },
+  {
+    slug: "concert-tickets-worth-it",
+    kanji: "歌",
+    title: "Are Concert Tickets Worth It? Price the Night, Not Just the Seat",
+    description: "Are concert tickets worth it? Compare seat prices, fees, travel, resale markups, and the memory value of live music before you join the queue.",
+    updated: "2026-12-26",
+    takeaways: [
+      "A concert is an experience purchase: judge it by memory per dollar, not by resale value or seat luxury.",
+      "Fees, travel, food, and a hotel can double the ticket price. Budget the whole night before joining the queue.",
+      "The cheapest seat you can still enjoy usually beats the expensive seat you resent paying for.",
+      "Resale markups reward panic. Set a maximum price before the sale and walk away above it.",
+      "Seeing an artist you love once can be worth more than three gigs you only half care about."
+    ],
+    sections: [
+      {
+        h: "Why live music breaks normal price logic",
+        paras: [
+          "A concert ticket buys nothing you keep. No object arrives, nothing can be resold at a profit in any way you should count on, and the event itself lasts a few hours. By object logic it is terrible value. By memory logic it can be superb: people remember a great gig for decades, describe it to friends, and measure years by it. Experiences generally age better in memory than possessions, which is why our [travel spending guide](/guides/travel-spending-decisions) favours anchor experiences over souvenirs — and a concert is an anchor experience with a date attached.",
+          "That emotional power is also what makes ticket buying dangerous. Scarcity is real — one night, one city, finite seats — and sellers know your fear of missing out is worth money. Dynamic pricing, platinum seats, and resale platforms convert that fear into margin. The defence is deciding your price calmly before the sale, when you are a person with a budget, rather than during the queue, when you are a fan with a countdown timer."
+        ]
+      },
+      {
+        h: "Budget the whole night, not the ticket",
+        paras: [
+          "The ticket is the entry fee to a more expensive evening. Add booking and facility fees, which can add a fifth or more to face value. Add transport both ways, food and drinks at venue prices, merchandise if you know yourself, and possibly a hotel and a day off work if the show is in another city. A $90 ticket easily becomes a $250 night, and a $250 ticket in another city becomes a $700 trip. None of that makes it wrong; it makes the honest price the one to judge.",
+          "Compare that total with your alternatives for the same money: a weekend away, several smaller gigs, a month of eating out, or the same artist in a cheaper city or on a later tour leg. Fans rarely regret money spent on an artist they love; they regret discovering the total afterwards. Writing the full cost down before buying is the same written-case discipline as [our buying framework](/guides/should-i-buy-it), applied to a night out."
+        ],
+        list: [
+          "Ticket plus all fees, per person.",
+          "Transport, parking, and the trip home at midnight.",
+          "Food, drinks, and merchandise you will realistically buy.",
+          "Hotel and time off work for out-of-town shows."
+        ]
+      },
+      {
+        h: "Which seat is actually worth it?",
+        paras: [
+          "Seat pricing exploits a simple truth: being closer feels better, but not proportionally to price. The jump from the back row to a decent mid-tier seat transforms the night; the jump from good seats to the front rows mostly buys detail you could get from the big screens, at several times the cost. Standing floor tickets invert the logic — often cheaper and more energetic, but hours of standing, poor sightlines if you are short, and a crowd that may not match your mood.",
+          "Ask what you are there for. If it is the music and the atmosphere, mid-priced seats or floor tickets deliver nearly all of it. If it is seeing a favourite artist up close once in your life, proximity is the product and may be worth paying for — consciously, as the splurge it is. What rarely makes sense is paying premium prices for a casual interest, or buying the cheapest restricted-view seat and spending the night annoyed. Resentment is expensive at any price."
+        ]
+      },
+      {
+        h: "Resale, dynamic pricing, and the walk-away number",
+        paras: [
+          "Resale platforms and dynamic pricing mean the price you see is the maximum the market will bear at that moment, often set by your panic rather than the seat's worth. Prices frequently fall as the date approaches and sellers compete, though for genuinely huge shows they may not. Either way, the strategy is the same: set a walk-away number before you look, based on the whole-night budget, and treat anything above it as a no rather than a negotiation with yourself.",
+          "Protect yourself while you are at it. Buy from official sellers or reputable resale platforms with guarantees, check whether tickets are transferable and when they are released, and be suspicious of social-media sellers offering bargains — ticket scams thrive on sold-out shows. A [cooling-off period](/guides/cooling-off-period-rule) is hard when sales are timed, which is precisely why the decision must be made in advance: maximum price, acceptable sections, and a plan B if you miss out."
+        ]
+      },
+      {
+        h: "Once-in-a-lifetime vs just another gig",
+        paras: [
+          "Not all concerts deserve the same budget. An artist you have loved for twenty years, possibly on a final tour, in your city, with friends who share the history — that is a memory purchase, and stretching for it can be rational. A band you quite like, touring every year, playing a soulless arena on a Tuesday, is entertainment competing with every other entertainment. Paying memory prices for routine entertainment is where regret lives.",
+          "Frequency matters too. Three mid-priced gigs across a year often deliver more total joy than one enormous splurge, spreading anticipation and memories across the calendar. Conversely, some people prefer saving for the one huge night. Neither is wrong; know which person you are before the sale, because the queue will happily decide for you. If you cannot remember your last three concerts clearly, more expensive ones are unlikely to fix that."
+        ]
+      },
+      {
+        h: "The cheap ways to get the same night",
+        paras: [
+          "Value routes exist for patient fans. Smaller venues and club shows by rising artists cost a fraction of arena prices and often sound better. Festival day tickets bundle several artists you like into one price. Matinee or second-night shows, weekday dates, and less fashionable cities all price lower. Official fan clubs and venue presales sometimes beat the general sale without resale markup. Even watching a concert film or a livestream with friends can capture part of the experience for almost nothing, though it is honest to admit it is a different thing.",
+          "Also consider who you go with. A mid-priced ticket beside people you love beats a premium seat beside strangers who film the whole show. If the budget forces a choice between better seats alone and decent seats together, together usually wins in memory. The night is social as much as musical, and pricing only the seat ignores half the product."
+        ]
+      },
+      {
+        h: "Put your ticket in the dock",
+        paras: [
+          "Concert tickets make excellent Spend Court cases because the numbers are concrete and the emotions are exactly what need checking. [File a case](/?tab=ask) with the artist, the full whole-night cost, your seat options, and how much this show genuinely means to you. Strangers will ask whether you will remember it in five years, whether resale prices will drop, and whether three smaller gigs would make you happier — questions friends who want to go with you will not ask.",
+          "Then buy, or walk away, deliberately. A concert ticket is worth it when the whole night fits your budget and the memory will outlast the credit-card statement. It is not worth it when panic pricing converts a fun evening into a financial hangover. Price the night, set your number, and let the music — not the queue — be the emotional part."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Are expensive concert tickets worth it?",
+        a: "Sometimes, for an artist you love, in seats that transform the experience, within a whole-night budget you set in advance. They are rarely worth it at resale markups driven by panic, or for casual interest in a huge arena."
+      },
+      {
+        q: "How much should I budget for a concert in total?",
+        a: "Add fees, transport, food, drinks, merchandise, and any hotel or time off to the ticket price. The total is often double the face value, and that total is the number to compare with your other options."
+      },
+      {
+        q: "Do resale ticket prices drop before the show?",
+        a: "Often, as sellers compete closer to the date, but not for the biggest sold-out shows. Set a walk-away maximum in advance and buy only from official sellers or guaranteed resale platforms."
+      },
+      {
+        q: "Cheap seats or expensive seats: which is better value?",
+        a: "Mid-priced seats usually offer the best value. The jump from poor seats to decent ones transforms the night; the jump from decent to front-row mostly buys detail at several times the price."
+      }
+    ],
+    related: [
+      "should-i-buy-it",
+      "cooling-off-period-rule",
+      "no-spend-weekend"
+    ]
+  },
+  {
+    slug: "designer-bag-worth-it",
+    kanji: "鞄",
+    title: "Is a Designer Bag Worth It? Cost Per Carry, Not Cost Per Logo",
+    description: "Is a designer bag worth it? Work out cost per carry, leather and construction quality, resale reality, and logo premiums before you buy luxury.",
+    updated: "2026-12-26",
+    takeaways: [
+      "A designer bag is worth it only if you will carry it for years; cost per carry is the honest price.",
+      "Much of the price is logo and marketing, not materials. Pay for construction you can inspect, not fame you cannot.",
+      "Resale value is real for a few iconic models and a fantasy for most others. Never buy counting on it.",
+      "A bag that fits your actual daily load and wardrobe beats a famous shape that fits neither.",
+      "Second-hand, outlet, and quiet-luxury alternatives often deliver the same quality for half the price."
+    ],
+    sections: [
+      {
+        h: "The maths that decides it: cost per carry",
+        paras: [
+          "Divide the price by the number of days you will actually carry the bag. A $1,800 bag carried 150 days a year for five years costs about $2.40 per carry — comparable to a coffee, for something you touch daily. The same bag carried ten times a year to events costs $36 per carry and lives in a dust bag, which is an expensive storage hobby. Frequency is everything, and it must be predicted from your real routine: your commute, your wardrobe, what you carry, and the weather you carry it in.",
+          "Be specific about the load. If your daily carry includes a laptop, water bottle, gym kit, and lunch, a delicate structured handbag will lose to a tote every weekday regardless of beauty. If you carry a phone, cards, and keys, a large tote becomes a black hole you resent. The bag that wins is the one shaped like your life. Our [should-I-buy-it framework](/guides/should-i-buy-it) starts with naming the problem; here the problem is carrying your actual things, comfortably, for years."
+        ]
+      },
+      {
+        h: "What the price is actually made of",
+        paras: [
+          "A designer price bundles several things: materials, construction, design, brand marketing, boutique rents, and the logo's social signal. Materials and construction are inspectable — full-grain leather, even stitching, solid hardware, lined interiors, edges finished rather than painted over. The rest is real but intangible. There is nothing shameful about paying for design or even for a logo you enjoy; the mistake is believing the whole price bought durability when much of it bought advertising.",
+          "This is why quiet-luxury and independent makers are worth comparing. Brands without huge marketing budgets or famous logos often sell comparable leather and construction for half the price, because you are not funding flagship stores. Conversely, some famous houses genuinely make superb bags that last decades with care. Judge the object in your hands — weight, stitching, hardware, how it opens and closes — rather than assuming price and quality rise together. They correlate loosely at best."
+        ],
+        list: [
+          "Full-grain or top-grain leather, not bonded or heavily coated.",
+          "Even, dense stitching with no loose threads.",
+          "Metal hardware that feels solid, zips that run smoothly.",
+          "A shape that fits your daily load without forcing."
+        ]
+      },
+      {
+        h: "The logo question, answered honestly",
+        paras: [
+          "Ask whether you would want this exact bag, at this price, with no visible logo and no one ever knowing the brand. If yes, you are buying an object you love, and the purchase can be judged on quality and cost per carry. If no, you are buying a signal — which may still be worth it to you, for work, for confidence, or for pleasure, but should be admitted and budgeted as such, like jewellery or a watch, not disguised as a practical investment.",
+          "Signals also decay and can backfire. Logos fall in and out of fashion, counterfeits dilute the message, and in some workplaces conspicuous luxury reads as poor judgement rather than success. A bag bought for other people's reactions is hostage to those reactions. A bag bought because carrying it makes your own day better keeps paying out regardless of who notices. Strangers, as [our strangers vs friends guide](/guides/strangers-vs-friends-advice) explains, are unusually good at spotting which motive is operating."
+        ]
+      },
+      {
+        h: "Resale value: the investment myth",
+        paras: [
+          "A small number of iconic models from a few houses hold or gain value, and those stories dominate the marketing. Most designer bags, including most from famous brands, resell for a fraction of retail once fees, condition, and fashion cycles are counted. Colours, seasonal shapes, and heavily logo'd styles date fastest. If resale matters to your decision, research completed sales for the exact model and colour — not asking prices — and assume you will get less.",
+          "The safer framing: buy the bag as consumption you will enjoy for years, and treat any resale as a bonus. If the numbers only work when resale rescues them, the numbers do not work. This is also why buying second-hand is so often the smart route: the first owner paid the logo premium and the depreciation, and you get the leather and construction at a price where cost per carry becomes easy to justify."
+        ]
+      },
+      {
+        h: "Second-hand, outlet, and other honest routes",
+        paras: [
+          "The pre-owned market for designer bags is large, and reputable platforms authenticate, grade condition, and offer returns. A classic shape in good condition at 40 to 60 percent of retail is common, and light wear on quality leather often looks better than new. Check corners, handles, interior, odour, and hardware, and confirm authenticity guarantees in writing. Outlet lines deserve caution: some are genuine past-season stock, others are made-for-outlet products with cheaper materials trading on the same logo.",
+          "Renting is the other honest test. If the desire is for a specific event or a season, renting the bag for a fraction of the price satisfies it without the storage and guilt. And if you simply want a beautiful, durable bag, the independent and quiet-luxury makers mentioned earlier deserve a look before the famous houses. Our guide on [stopping clothes purchases](/guides/stop-buying-clothes) covers the wardrobe-audit thinking that applies here too: what you own already may be closer to enough than the boutique suggests."
+        ]
+      },
+      {
+        h: "Care, repair, and the decade test",
+        paras: [
+          "A bag carried for a decade needs care: conditioning leather, storing it stuffed and out of sunlight, rotating so handles and corners rest, and repairing stitching or hardware before small damage spreads. Ask the brand about repair services and costs before buying; houses that service their products for years are selling durability, while those that do not are selling seasons. Budget a little for care, the way you would for good shoes.",
+          "Apply the decade test to the design itself. Will this shape and colour work with your wardrobe in ten years, or is it this year's silhouette? Classic proportions in colours you already wear pass easily. Trend shapes, novelty hardware, and colours bought to match one outfit fail. [Minimalism spending](/guides/minimalism-spending) makes the broader point: fewer, better things you use constantly beat a rotation of almost-right purchases, and bags are where that principle pays most visibly."
+        ]
+      },
+      {
+        h: "Let the court inspect the bag",
+        paras: [
+          "Designer bags are ideal Spend Court cases because the price is high, the motives are mixed, and friends will simply say it is gorgeous. [File a case](/?tab=ask) with the model, price, how many days a week you would carry it, what you carry daily, and whether the logo matters to you. Voters will calculate cost per carry, suggest the second-hand version, and ask the logo question without flinching. Six hours later you will know whether the desire survives scrutiny.",
+          "If it does, buy the bag, carry it constantly, and enjoy it without guilt — a well-chosen bag used daily for years is one of the more defensible luxuries there is. If it does not, you have kept a large sum for things that will actually be used. A designer bag is worth it when cost per carry is low and the pleasure is yours; it is not worth it as a logo, an investment, or a dust-bag resident."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Is a designer bag worth the money?",
+        a: "It can be, if you carry it most days for years, the construction is genuinely good, and you would want it without the logo. Cost per carry is the test: daily use over five years makes even an expensive bag cheap per day."
+      },
+      {
+        q: "Do designer bags hold their value?",
+        a: "A few iconic models do; most resell for a fraction of retail after fees and wear. Research completed sales for the exact model, and never buy a bag whose numbers depend on resale rescuing them."
+      },
+      {
+        q: "Is buying a designer bag second-hand a good idea?",
+        a: "Often the best route. Reputable platforms authenticate and grade condition, and classic shapes commonly sell at 40 to 60 percent of retail. Check corners, handles, interior, and odour, and confirm the authenticity guarantee."
+      },
+      {
+        q: "What makes a bag high quality rather than just expensive?",
+        a: "Full-grain leather, even dense stitching, solid metal hardware, smooth zips, finished edges, and a brand that offers repairs. Much of a famous logo's price is marketing and boutique rent, not materials."
+      }
+    ],
+    related: [
+      "stop-buying-clothes",
+      "minimalism-spending",
+      "should-i-buy-it"
+    ]
   }
 ];
 
