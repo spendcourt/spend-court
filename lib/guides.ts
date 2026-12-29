@@ -86,7 +86,7 @@ export const GUIDES: Guide[] = [
         h: "How Spend Court fits in",
         paras: [
           "Spend Court turns this framework into a habit with an audience. Filing a case forces the written step. The six-hour vote enforces the cooling-off step. Strangers supply the outside perspective that friends, as we explain in [strangers vs friends advice](/guides/strangers-vs-friends-advice), often cannot give honestly. And the verdict — approved or rejected, with reasons you can read — gives you a decision you can accept either way, because you watched it being made fairly.",
-          "You do not need an account to vote, and filing a case takes under a minute. Demo cases on the site are labelled DEMO so you can see the format without fake activity. Next time you are hovering over a checkout button asking 'should I buy it?', [file the case](/?tab=ask) instead and let the court decide. Your wallet keeps the money either way until the verdict arrives — and that pause alone is worth more than most discounts.",
+          "You do not need an account to vote, and filing a case takes under a minute. Example cases on the site are labelled 例 so you can see the format without fake activity. Next time you are hovering over a checkout button asking 'should I buy it?', [file the case](/?tab=ask) instead and let the court decide. Your wallet keeps the money either way until the verdict arrives — and that pause alone is worth more than most discounts.",
         ],
       },
     ],
@@ -527,7 +527,7 @@ export const GUIDES: Guide[] = [
       {
         h: "How to get good stranger advice",
         paras: [
-          "File honestly and specifically. State the exact price, what you already own that is similar, how often you will use it, and the cheaper alternative you are considering. Mention the context that changes the answer — 'first trip in three years' or 'third pair this year' — because voters cannot weigh what they cannot see. Then read the reasons, especially the ones that annoy you; irritation often marks the argument you were avoiding. Demo cases on Spend Court are labelled DEMO, so you can study the format before filing your own.",
+          "File honestly and specifically. State the exact price, what you already own that is similar, how often you will use it, and the cheaper alternative you are considering. Mention the context that changes the answer — 'first trip in three years' or 'third pair this year' — because voters cannot weigh what they cannot see. Then read the reasons, especially the ones that annoy you; irritation often marks the argument you were avoiding. Example cases on Spend Court are labelled 例, so you can study the format before filing your own.",
           "Finally, close the loop. If the court approves, buy it and enjoy it without second-guessing. If it rejects, let the item go and notice, a week later, whether you miss it. You almost never will — which teaches the deeper lesson behind [stopping impulse buying](/guides/how-to-stop-impulse-buying): most wanting is temporary, and a system that waits it out, with witnesses, quietly saves a fortune.",
         ],
       },

@@ -1,5 +1,5 @@
 export type DemoCase = typeof DEMO_CASES[number];
-// 70 seeded DEMO cases (20 travel first). Clearly labelled DEMO in the UI; never real users.
+// 70 seeded example cases (20 travel first). Labelled 例 in the UI; never real users.
 export const DEMO_CASES = [
   {
       "id": "00000000-0000-4000-8000-000000000051",

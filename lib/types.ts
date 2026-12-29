@@ -56,7 +56,6 @@ export interface ProfileRow {
 export interface ActivityRow {
   kind: "vote" | "comment" | "case" | "verdict";
   case_id: string;
-  actor_id: string;
   detail: string;
   is_demo: boolean;
   created_at: string;
