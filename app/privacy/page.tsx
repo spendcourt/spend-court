@@ -15,10 +15,9 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
       <>
         <p>○ Essential cookies only · Cookieless aggregate counts.</p>
         <p>
-          We use strictly necessary storage only: your sign-in session and a
-          random anonymous ID in local storage, so the site remembers your
-          votes and cases. That is why there is no cookie banner — nothing
-          here needs your consent.
+          We use strictly necessary storage only: your guest or sign-in
+          session, so the site remembers your votes and cases. That is why
+          there is no cookie banner — nothing here needs your consent.
         </p>
         <p>
           × No analytics cookies. × No advertising cookies. × No tracking
@@ -36,7 +35,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
         <li>Judge name — optional, shown publicly</li>
         <li>Cases you file, votes and reasons, comments</li>
         <li>Cases you follow, likes, reports and blocks</li>
-        <li>A random anonymous ID if you use the site without an account</li>
+        <li>A guest session ID if you use the site without an account</li>
       </ul>
     ),
   },
@@ -68,7 +67,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
         Cases, votes, reasons, comments and judge names are public — that is
         the point of the court. Your email address is never shown. Do not put
         private details in a case or comment. Cases marked{" "}
-        <strong>DEMO</strong> are examples we created, not real users.
+        <strong>例</strong> are examples we created, not real users.
       </p>
     ),
   },
@@ -136,7 +135,7 @@ const sections: { icon: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         If this policy changes, the new version appears on this page with a
-        new date. Last updated: 25 Dec 2026.
+        new date. Last updated: 30 Dec 2026.
       </p>
     ),
   },
