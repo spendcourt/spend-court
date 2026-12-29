@@ -1,6 +1,6 @@
 # Spend Court
 
-> Spend Court is a free website where strangers vote on your purchases. You file a spending case (item, price, your plea, and a cheaper alternative), strangers vote ○ APPROVE or × REJECT and must give a written reason, and the verdict arrives in 6 hours. Ties go to your wallet. The vote is advisory; the site never controls your money. Seeded example cases are clearly labelled DEMO. No account is needed to vote. The site uses essential cookies only, with no tracking or advertising.
+> Spend Court is a free website where strangers vote on your purchases. You file a spending case (item, price, your plea, and a cheaper alternative), strangers vote ○ APPROVE or × REJECT and must give a written reason, and the verdict arrives in 6 hours. Ties go to your wallet. The vote is advisory; the site never controls your money. Seeded example cases are clearly labelled 例. No account is needed to vote. The site uses essential cookies only, with no tracking or advertising.
 
 ## Main pages
 
@@ -41,5 +41,5 @@
 
 - Verdict window: 6 hours from filing; ties are decided in favour of not buying.
 - Every vote requires a written reason.
-- Demo/example cases are labelled DEMO; the site does not present seeded activity as real users.
+- Example cases are labelled 例; the site does not present seeded activity as real users.
 - Contact: message @spendcourt on Instagram or Threads.
