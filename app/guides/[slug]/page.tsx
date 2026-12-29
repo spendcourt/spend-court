@@ -33,7 +33,9 @@ function Para({ text }: { text: string }) {
     <p>
       {parts.map((part, i) => {
         const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        return m ? <a key={i} href={m[2]}>{m[1]}</a> : <span key={i}>{part}</span>;
+        const safe = m && /^\/(?!\/)/.test(m[2]); // internal paths only
+        return safe ? <a key={i} href={m[2]}>{m[1]}</a>
+          : <span key={i}>{m ? m[1] : part}</span>;
       })}
     </p>
   );
@@ -78,7 +80,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   return (
     <main className="wrap guide-wrap">
       {jsonLd.map((ld, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       ))}
       <header>
         <div className="vtext">支出裁判</div>
