@@ -29,7 +29,7 @@ export default function GuidesIndex() {
   };
   return (
     <main className="wrap guide-wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header>
         <div className="vtext">指南</div>
         <div className="enso"><span className="logo">裁</span></div>
@@ -44,7 +44,7 @@ export default function GuidesIndex() {
           method you can test yourself — a waiting rule, a cost calculation, a written case —
           and explains the reasoning behind it. Spend Court itself is the method in product
           form: file a case, strangers vote ○ APPROVE / × REJECT with reasons, verdict in
-          6 hours, ties go to your wallet. Demo cases on the site are labelled DEMO.
+          6 hours, ties go to your wallet. Example cases on the site are labelled 例.
         </p>
       </section>
       <nav className="guide-list" aria-label="Guides">
