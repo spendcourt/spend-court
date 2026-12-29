@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { DEMO_CASES } from "@/lib/demo-data";
-import { anonId, supabase } from "@/lib/supabase";
+import { ensureGuestSession, isPermanent, legacyAnonId, supabase } from "@/lib/supabase";
 import {
   money, timeLeft, verdictOf,
   type ActivityRow, type CaseRow, type CommentRow, type Currency,
@@ -124,14 +124,15 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [toast, setToast] = useState("");
   const [live, setLive] = useState(false);
-  const [me, setMe] = useState("");
-  const [user, setUser] = useState<User | null>(null);
+  const [me, setMe] = useState(""); // legacy localStorage id, UI recognition only
+  const [sessionUser, setSessionUser] = useState<User | null>(null);
+  const user = isPermanent(sessionUser) ? sessionUser : null;
   const [profile, setProfile] = useState<ProfileRow | null>(null);
   const [profiles, setProfiles] = useState<Record<string, string>>({});
   const [mineView, setMineView] = useState<MineView>("cases");
   const userIdRef = useRef<string | null>(null);
-  const uid = user?.id ?? null;
-  const actor = uid ?? me; // signed-in rows use account id, else anonymous id
+  const uid = sessionUser?.id ?? null; // guest or permanent uid; RLS binds writes to it
+  const actor = uid ?? me;
 
   const say = (msg: string) => { setToast(msg); setTimeout(() => setToast(""), 2600); };
 
@@ -140,25 +141,31 @@ export default function Home() {
     if (!db) {
       setCases(demoCases());
       setActivity(DEMO_CASES.slice(0, 12).map((d) => ({
-        kind: "case", case_id: d.id, actor_id: "demo", detail: d.item,
+        kind: "case", case_id: d.id, detail: d.item,
         is_demo: true, created_at: new Date().toISOString(),
       })));
       return;
     }
     setLive(true);
-    const mineOr = (col: string) =>
-      uidArg ? `${col}.eq.${myId},${col}.eq.${uidArg},user_id.eq.${uidArg}` : `${col}.eq.${myId}`;
     const [{ data: caseRows }, { data: voteRows }, { data: commentRows },
            { data: followRows }, { data: actRows }, { data: blockRows },
            { data: profileRows }] =
       await Promise.all([
-        db.from("cases").select("*").order("created_at", { ascending: false }).limit(100),
-        db.from("votes").select("*").order("created_at", { ascending: false }).limit(1000),
-        db.from("comments").select("*").order("created_at", { ascending: true }).limit(1000),
-        db.from("case_follows").select("case_id").or(mineOr("follower_id")),
-        db.from("activity").select("*").order("created_at", { ascending: false }).limit(50),
-        db.from("blocks").select("blocked_id").or(mineOr("blocker_id")),
-        db.from("profiles").select("*").limit(1000),
+        db.from("cases").select("id,item,price,currency,plea,alternative,urgency,author_id,user_id,is_demo,created_at,closes_at")
+          .order("created_at", { ascending: false }).limit(100),
+        db.from("votes").select("id,case_id,voter_id,user_id,verdict,reason,is_demo,created_at")
+          .order("created_at", { ascending: false }).limit(1000),
+        db.from("comments").select("id,case_id,parent_id,author_id,user_id,body,is_demo,created_at")
+          .order("created_at", { ascending: true }).limit(1000),
+        uidArg
+          ? db.from("case_follows").select("case_id").eq("user_id", uidArg)
+          : Promise.resolve({ data: [] as { case_id: string }[] }),
+        db.from("activity").select("kind,case_id,detail,is_demo,created_at")
+          .order("created_at", { ascending: false }).limit(50),
+        uidArg
+          ? db.from("blocks").select("blocked_id").eq("user_id", uidArg)
+          : Promise.resolve({ data: [] as { blocked_id: string }[] }),
+        db.from("profiles").select("id,judge_name,created_at,updated_at").limit(1000),
       ]);
     setProfiles(Object.fromEntries(
       (profileRows ?? []).map((pr) => [pr.id, pr.judge_name])));
@@ -177,11 +184,11 @@ export default function Home() {
     const voteIds = (voteRows ?? []).map((v) => v.id);
     if (voteIds.length) {
       const { data: likes } = await db.from("reason_likes")
-        .select("vote_id,liker_id,user_id").in("vote_id", voteIds);
+        .select("vote_id,user_id").in("vote_id", voteIds);
       const likeMap = new Map<string, { n: number; me: boolean }>();
       for (const l of likes ?? []) {
         const e = likeMap.get(l.vote_id) ?? { n: 0, me: false };
-        e.n++; if (l.liker_id === myId || l.liker_id === uidArg || (uidArg && l.user_id === uidArg)) e.me = true;
+        e.n++; if (uidArg && l.user_id === uidArg) e.me = true;
         likeMap.set(l.vote_id, e);
       }
       for (const list of Object.values(byCaseVotes))
@@ -198,10 +205,10 @@ export default function Home() {
     const commentIds = [...commentMap.keys()];
     if (commentIds.length) {
       const { data: cl } = await db.from("comment_likes")
-        .select("comment_id,liker_id,user_id").in("comment_id", commentIds);
+        .select("comment_id,user_id").in("comment_id", commentIds);
       for (const l of cl ?? []) {
         const c = commentMap.get(l.comment_id);
-        if (c) { c.likes++; if (l.liker_id === myId || l.liker_id === uidArg || (uidArg && l.user_id === uidArg)) c.liked_by_me = true; }
+        if (c) { c.likes++; if (uidArg && l.user_id === uidArg) c.liked_by_me = true; }
       }
     }
     for (const c of commentMap.values()) {
@@ -226,41 +233,35 @@ export default function Home() {
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("tab");
     if (wanted === "ask" || wanted === "feed" || wanted === "mine") setTab(wanted);
-    const id = anonId();
+    const id = legacyAnonId();
     setMe(id);
     void load(id);
     const db = supabase();
     if (!db) return;
 
-    // Account session (magic link). On sign-in: claim anonymous rows into
-    // the account once, load/create the judge profile, reload as account.
+    // Guest session first (anonymous auth): writes are bound to this uid by
+    // RLS. Adding an email converts the same uid, so nothing needs claiming.
+    // Judge profile exists only for permanent accounts.
     let cancelled = false;
     async function handleUser(u: User | null) {
       if (cancelled) return;
-      setUser(u);
+      setSessionUser(u);
       userIdRef.current = u?.id ?? null;
-      if (!u) { setProfile(null); void load(id, null); return; }
-      const claimKey = `spendcourt_claimed_${u.id}_${id}`;
-      if (!localStorage.getItem(claimKey)) {
-        const { data, error } = await db!.rpc("claim_anonymous", { p_anon_id: id });
-        if (!error) {
-          localStorage.setItem(claimKey, "1");
-          const n = (data?.cases ?? 0) + (data?.votes ?? 0) + (data?.follows ?? 0);
-          if (n > 0) say("Saved to your account");
-        }
-      }
-      const { data: prof } = await db!.from("profiles").select("*").eq("id", u.id).maybeSingle();
+      if (!isPermanent(u)) { setProfile(null); void load(id, u?.id ?? null); return; }
+      const { data: prof } = await db!.from("profiles")
+        .select("id,judge_name,created_at,updated_at").eq("id", u!.id).maybeSingle();
       if (prof) setProfile(prof as ProfileRow);
       else {
-        const judge = (u.user_metadata?.judge_name as string | undefined)?.trim()
-          || `Judge ${u.id.slice(0, 4).toUpperCase()}`;
+        const judge = (u!.user_metadata?.judge_name as string | undefined)?.trim().slice(0, 24)
+          || `Judge ${u!.id.slice(0, 4).toUpperCase()}`;
         const { data: created } = await db!.from("profiles")
-          .upsert({ id: u.id, judge_name: judge }).select("*").single();
+          .upsert({ id: u!.id, judge_name: judge })
+          .select("id,judge_name,created_at,updated_at").single();
         if (created) setProfile(created as ProfileRow);
       }
-      void load(id, u.id);
+      void load(id, u!.id);
     }
-    void db.auth.getSession().then(({ data }) => void handleUser(data.session?.user ?? null));
+    void ensureGuestSession(db).then((u) => void handleUser(u));
     const { data: authSub } = db.auth.onAuthStateChange((_event, session) => {
       void handleUser(session?.user ?? null);
     });
@@ -301,6 +302,7 @@ export default function Home() {
     const reason = (reasonDraft[c.id] ?? "").trim();
     if (!verdict) return say("○ or × first");
     if (reason.length < 2) return say("Why?");
+    if (!c.is_demo && isMine(c)) return say("Your case — strangers vote");
     const db = supabase();
     if (db && !c.is_demo) {
       const { error } = await db.from("votes").insert({
@@ -326,12 +328,10 @@ export default function Home() {
 
   async function likeReason(v: VoteRow) {
     const db = supabase();
-    if (db) {
-      if (v.liked_by_me) {
-        const q = db.from("reason_likes").delete().eq("vote_id", v.id);
-        await (uid ? q.or(`liker_id.eq.${me},liker_id.eq.${uid},user_id.eq.${uid}`)
-                   : q.eq("liker_id", me));
-      } else await db.from("reason_likes").insert({ vote_id: v.id, liker_id: actor, user_id: uid });
+    if (db && !v.is_demo && uid) {
+      if (v.liked_by_me)
+        await db.from("reason_likes").delete().eq("vote_id", v.id).eq("user_id", uid);
+      else await db.from("reason_likes").insert({ vote_id: v.id, liker_id: actor, user_id: uid });
       await load(me, uid);
     } else {
       setVotes((prev) => ({ ...prev, [v.case_id]: (prev[v.case_id] ?? []).map((x) =>
@@ -373,12 +373,10 @@ export default function Home() {
 
   async function likeComment(c: CaseRow, cm: CommentRow) {
     const db = supabase();
-    if (db) {
-      if (cm.liked_by_me) {
-        const q = db.from("comment_likes").delete().eq("comment_id", cm.id);
-        await (uid ? q.or(`liker_id.eq.${me},liker_id.eq.${uid},user_id.eq.${uid}`)
-                   : q.eq("liker_id", me));
-      } else await db.from("comment_likes").insert({ comment_id: cm.id, liker_id: actor, user_id: uid });
+    if (db && !cm.is_demo && uid) {
+      if (cm.liked_by_me)
+        await db.from("comment_likes").delete().eq("comment_id", cm.id).eq("user_id", uid);
+      else await db.from("comment_likes").insert({ comment_id: cm.id, liker_id: actor, user_id: uid });
       await load(me, uid);
     } else {
       const flip = (rows: CommentRow[]): CommentRow[] => rows.map((r) =>
@@ -392,12 +390,10 @@ export default function Home() {
   async function toggleFollow(c: CaseRow) {
     const on = follows.has(c.id);
     const db = supabase();
-    if (db) {
-      if (on) {
-        const q = db.from("case_follows").delete().eq("case_id", c.id);
-        await (uid ? q.or(`follower_id.eq.${me},follower_id.eq.${uid},user_id.eq.${uid}`)
-                   : q.eq("follower_id", me));
-      } else await db.from("case_follows").insert({ case_id: c.id, follower_id: actor, user_id: uid });
+    if (db && !c.is_demo && uid) {
+      if (on)
+        await db.from("case_follows").delete().eq("case_id", c.id).eq("user_id", uid);
+      else await db.from("case_follows").insert({ case_id: c.id, follower_id: actor, user_id: uid });
     }
     setFollows((prev) => {
       const next = new Set(prev);
@@ -407,27 +403,34 @@ export default function Home() {
     say(on ? "Unfollowed" : "Following — verdict in Mine");
   }
 
-  async function report(targetType: "case" | "vote" | "comment", targetId: string) {
+  async function report(targetType: "case" | "vote" | "comment", targetId: string, isDemo = false) {
+    if (isDemo) return say("例 example");
     const db = supabase();
-    if (db) await db.from("reports").insert({
-      reporter_id: actor, user_id: uid, target_type: targetType, target_id: targetId,
-    });
+    if (db && uid) {
+      const { error } = await db.from("reports").insert({
+        reporter_id: actor, user_id: uid, target_type: targetType, target_id: targetId,
+      });
+      // Duplicate report (unique key) still means: already in the queue.
+      if (error && !error.message.toLowerCase().includes("duplicate"))
+        return say(error.message.includes("rate_limited") ? "Slow down" : "Try again");
+    }
     say("Reported. Thanks.");
   }
 
   async function block(authorId: string) {
     const db = supabase();
-    if (db) await db.from("blocks").insert({ blocker_id: actor, user_id: uid, blocked_id: authorId });
+    if (db && uid) await db.from("blocks").insert({ blocker_id: actor, user_id: uid, blocked_id: authorId });
     setBlocked((prev) => new Set(prev).add(authorId));
     say("Blocked");
   }
 
   async function deleteCase(c: CaseRow) {
     const db = supabase();
-    if (!db || !uid) return say("Sign in to delete your case");
+    if (!db || !uid || c.user_id !== uid) return say("Only your own case");
     if (!window.confirm(`Delete “${c.item}”?`)) return;
-    const { error } = await db.from("cases").delete().eq("id", c.id);
-    if (error) return say("Try again");
+    const { data, error } = await db.from("cases").delete()
+      .eq("id", c.id).eq("user_id", uid).select("id");
+    if (error || !data?.length) return say("Try again");
     say("Deleted");
     await load(me, uid);
   }
@@ -452,7 +455,7 @@ export default function Home() {
             setOpen((p) => new Set(p).add(c.id));
           }} aria-label="Reply"><ReplyIcon /></button>
           <button className="reply" title="Report"
-            onClick={() => void report("comment", cm.id)} aria-label="Report"><FlagIcon /></button>
+            onClick={() => void report("comment", cm.id, cm.is_demo)} aria-label="Report"><FlagIcon /></button>
         </div>
         {renderComments(c, cm.replies, depth + 1)}
       </div>
@@ -493,7 +496,7 @@ export default function Home() {
         <div className="bar"><div style={{ width: `${pct}%` }} /></div>
         <div className="pcts"><span className="a"><Maru size={15} /> {pct}%</span><span className="r">{100 - pct}% <Batsu size={15} /></span></div>
 
-        {verdict === "open" && !myVotes[c.id] && (
+        {verdict === "open" && !myVotes[c.id] && (c.is_demo || !isMine(c)) && (
           <>
             <div className="vote">
               <button aria-pressed={pending[c.id] === "approve"} className={`approve${pending[c.id] === "approve" ? " picked-approve" : ""}`}
@@ -523,10 +526,10 @@ export default function Home() {
             onClick={() => void toggleFollow(c)} aria-label="Follow"><BellIcon off={!follows.has(c.id)} /></button>
           <button className="share" aria-label="Share to Instagram Story" onClick={() => void import("@/lib/share-card").then((m) => m.shareCase(c, "story"))}><CameraIcon /> Share · Story</button>
           <button className="share" aria-label="Share to Threads" onClick={() => void import("@/lib/share-card").then((m) => m.shareCase(c, "threads"))}><ThreadIcon /> Share · Threads</button>
-          <button title="Report" onClick={() => void report("case", c.id)} aria-label="Report"><FlagIcon /></button>
+          <button title="Report" onClick={() => void report("case", c.id, c.is_demo)} aria-label="Report"><FlagIcon /></button>
           {!isMine(c) && !c.is_demo &&
             <button title="Block author" onClick={() => void block(c.author_id)} aria-label="Block author"><BlockIcon /></button>}
-          {isMine(c) && !c.is_demo && uid &&
+          {!c.is_demo && uid && c.user_id === uid &&
             <button title="Delete my case" onClick={() => void deleteCase(c)} aria-label="Delete my case"><TrashIcon /></button>}
         </div>
 
@@ -544,7 +547,7 @@ export default function Home() {
                   <button className={`like${v.liked_by_me ? " on" : ""}`}
                     onClick={() => void likeReason(v)} aria-label="Like"><HeartIcon on={v.liked_by_me} /> {v.likes || ""}</button>
                   <button className="reply" title="Report"
-                    onClick={() => void report("vote", v.id)} aria-label="Report"><FlagIcon /></button>
+                    onClick={() => void report("vote", v.id, v.is_demo)} aria-label="Report"><FlagIcon /></button>
                 </div>
               ))}
               {caseVotes.length === 0 && <p className="small"><Hanko char="票" size={15} color="#2e4460" /> Be first.</p>}
@@ -602,7 +605,7 @@ export default function Home() {
       </header>
 
       {tab === "mine" && (
-        <AccountCard live={live} user={user} profile={profile} say={say}
+        <AccountCard live={live} user={user} guest={!!sessionUser && !user} profile={profile} say={say}
           stats={{ cases: myCases.length, votes: Object.keys(myVotes).length,
                    following: follows.size, verdicts: myVerdicts.length }}
           onProfile={setProfile} />
@@ -713,12 +716,12 @@ export default function Home() {
                   name: "Are the cases on Spend Court real?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Seeded example cases are clearly labelled DEMO. Real cases filed by users are unlabelled and voted on live.",
+                    text: "Seeded example cases are clearly labelled 例. Real cases filed by users are unlabelled and voted on live.",
                   },
                 },
               ],
             },
-          ]),
+          ]).replace(/</g, "\\u003c"),
         }}
       />
       <footer className="foot">
@@ -771,9 +774,9 @@ function AskForm({ actor, userId, live, signedIn, say, onDone }: {
   const [busy, setBusy] = useState(false);
 
   async function submit() {
-    const p = Number(price);
+    const p = Math.round(Number(price) * 100) / 100;
     if (item.trim().length < 2) return say("What?");
-    if (!p || p <= 0) return say("Price?");
+    if (!Number.isFinite(p) || p <= 0 || p > 1_000_000) return say("Price?");
     if (plea.trim().length < 2) return say("Why?");
     setBusy(true);
     const db = supabase();
@@ -842,9 +845,10 @@ function AskForm({ actor, userId, live, signedIn, say, onDone }: {
   );
 }
 
-function AccountCard({ live, user, profile, stats, say, onProfile }: {
+function AccountCard({ live, user, guest, profile, stats, say, onProfile }: {
   live: boolean;
   user: User | null;
+  guest: boolean;
   profile: ProfileRow | null;
   stats: { cases: number; votes: number; following: number; verdicts: number };
   say: (m: string) => void;
@@ -873,12 +877,34 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
     const db = supabase();
     if (!db) return;
     setBusy(true);
+    const judgeName = judge.trim().slice(0, 24);
+    if (guest) {
+      // Convert this guest session into a permanent account: same uid, so
+      // cases/votes/follows filed as a guest stay yours. Confirmation link
+      // goes to the new email; nothing is claimed by id.
+      const { error } = await db.auth.updateUser(
+        { email: e, data: judgeName ? { judge_name: judgeName } : undefined },
+        { emailRedirectTo: window.location.origin },
+      );
+      if (!error) {
+        setBusy(false);
+        setSent(true);
+        return say("Confirm link sent");
+      }
+      if (!/already|exists|registered/i.test(error.message)) {
+        setBusy(false);
+        return say(error.message.toLowerCase().includes("rate")
+          ? "Too many links — wait a bit" : "Try again");
+      }
+      // Email already has an account: fall through to a sign-in link.
+      // Guest rows stay public but do not move into that account.
+    }
     const { error } = await db.auth.signInWithOtp({
       email: e,
       options: {
         shouldCreateUser: true, // first magic link = account created
         emailRedirectTo: window.location.origin,
-        data: judge.trim() ? { judge_name: judge.trim().slice(0, 24) } : undefined,
+        data: judgeName ? { judge_name: judgeName } : undefined,
       },
     });
     setBusy(false);
@@ -895,8 +921,8 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
     if (!db) return;
     setBusy(true);
     const { data, error } = await db.from("profiles")
-      .upsert({ id: user.id, judge_name: name, updated_at: new Date().toISOString() })
-      .select("*").single();
+      .upsert({ id: user.id, judge_name: name })
+      .select("id,judge_name,created_at,updated_at").single();
     setBusy(false);
     if (error) return say("Try again");
     onProfile(data as ProfileRow);
@@ -906,7 +932,10 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
 
   async function signOut() {
     const db = supabase();
-    if (db) await db.auth.signOut();
+    if (db) {
+      await db.auth.signOut();
+      await ensureGuestSession(db); // back to guest mode, new uid
+    }
     say("Signed out — cases stay saved");
   }
 
@@ -916,7 +945,7 @@ function AccountCard({ live, user, profile, stats, say, onProfile }: {
         <div className="item"><Hanko char="私" size={20} color="#2e4460" /> Save your cases</div>
         <p className="small" style={{ marginTop: 6 }}>
           Cases, votes &amp; verdicts on every device. No password — magic link.
-          Anything you filed anonymously here moves into your account.</p>
+          Guest cases on this device stay yours when you add your email.</p>
         {sent ? (
           <p className="plea">Check <strong>{email.trim()}</strong> — tap the link, you&apos;re in.</p>
         ) : (
